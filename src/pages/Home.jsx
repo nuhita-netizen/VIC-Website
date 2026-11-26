@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
@@ -10,7 +10,9 @@ import {
   BookOpenCheck,
   CheckCircle2,
   Sparkles,
-  MapPin
+  MapPin,
+  Volume2,
+  VolumeX
 } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
@@ -61,6 +63,37 @@ export default function Home() {
   const shouldReduceMotion = useReducedMotion()
   const [selectedCountry, setSelectedCountry] = useState(null)
   const [modalOpen, setModalOpen] = useState(false)
+  const [isHeroMuted, setIsHeroMuted] = useState(false)
+  const heroVideoRef = useRef(null)
+
+  useEffect(() => {
+    // Attempt unmuted playback first
+    if (heroVideoRef.current) {
+      heroVideoRef.current.muted = false
+      heroVideoRef.current.play().then(() => {
+        setIsHeroMuted(false)
+      }).catch(() => {
+        // Browser autoplay policy blocked unmuted sound on first load;
+        // fallback to muted playback so video still autoplays smoothly
+        if (heroVideoRef.current) {
+          heroVideoRef.current.muted = true
+          heroVideoRef.current.play().catch(() => {})
+          setIsHeroMuted(true)
+        }
+      })
+    }
+  }, [])
+
+  const toggleHeroAudio = () => {
+    if (heroVideoRef.current) {
+      const nextMuted = !heroVideoRef.current.muted
+      heroVideoRef.current.muted = nextMuted
+      setIsHeroMuted(nextMuted)
+      if (!nextMuted) {
+        heroVideoRef.current.play().catch(() => {})
+      }
+    }
+  }
 
   // ONLY first 6 countries for Home
   const topSixCountries = destinations.slice(0, 6)
@@ -175,26 +208,51 @@ export default function Home() {
               initial={shouldReduceMotion ? {} : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative mx-auto max-w-md lg:max-w-none"
+              className="relative mx-auto max-w-sm lg:max-w-md"
             >
-              <div className="relative overflow-hidden rounded-3xl bg-slate-900 shadow-2xl border-4 border-white">
-                <img
-                  src="/images/hero-counselling.jpg"
-                  alt="Personalised study abroad counselling and profile evaluation session at VIC Overseas"
-                  width="600"
-                  height="450"
-                  className="h-[360px] sm:h-[420px] w-full object-cover object-top"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-vic-deep/90 via-vic-deep/30 to-transparent" />
+              <div className="relative overflow-hidden rounded-3xl bg-slate-950 shadow-2xl border-4 border-white group">
+                <div className="relative aspect-[9/16] w-full max-h-[520px] sm:max-h-[560px] mx-auto overflow-hidden bg-slate-950">
+                  <video
+                    ref={heroVideoRef}
+                    src="/videos/vicoverseas_com_call_91085_60255.mp4"
+                    autoPlay
+                    loop
+                    playsInline
+                    preload="auto"
+                    className="h-full w-full object-cover"
+                    aria-label="VIC Overseas Education Study Abroad video overview"
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-vic-deep/90 via-transparent to-black/20" />
+                </div>
 
-                <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-xs font-bold text-white mb-2">
-                    <span>USA • UK • Canada • Australia • Europe • Dubai • Singapore</span>
+                {/* Floating Mute / Unmute Button */}
+                <button
+                  type="button"
+                  onClick={toggleHeroAudio}
+                  aria-label={isHeroMuted ? 'Unmute video audio' : 'Mute video audio'}
+                  className="absolute top-4 right-4 z-20 flex items-center gap-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white backdrop-blur-md px-3 py-1.5 text-xs font-bold border border-white/20 shadow-lg transition-transform active:scale-95 cursor-pointer"
+                >
+                  {isHeroMuted ? (
+                    <>
+                      <VolumeX size={16} className="text-rose-400" />
+                      <span>Unmute</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 size={16} className="text-emerald-400 animate-pulse" />
+                      <span>Mute</span>
+                    </>
+                  )}
+                </button>
+
+                <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white mb-1.5">
+                    <span>USA • UK • Canada • Australia • Europe</span>
                   </div>
-                  <h3 className="text-xl font-black">Empowering Dreams Worldwide</h3>
-                  <p className="mt-1 text-xs text-white/80">From profile assessment to campus arrival</p>
+                  <h3 className="text-base sm:text-lg font-black leading-snug">Empowering Dreams Worldwide</h3>
+                  <p className="text-[11px] text-white/85">From profile evaluation to campus arrival • Call +91 91085 60255</p>
                 </div>
               </div>
             </motion.div>

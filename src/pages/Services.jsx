@@ -177,6 +177,31 @@ export default function Services() {
                           onExamChange={(val) => setSelectedExam(val)}
                         />
                       </div>
+                    ) : sec.id === 'visa-guidance' ? (
+                      /* Student Visa Video Card - Click to play with sound */
+                      <div className="flex flex-col items-center">
+                        <div className="w-full max-w-[340px] rounded-3xl bg-white p-3 shadow-xl border border-vic-purple/15">
+                          <div className="relative aspect-[9/16] w-full rounded-2xl overflow-hidden bg-slate-950 shadow-inner">
+                            <video
+                              src="/videos/VIC_OVERSEAS_EDUCATION_for_student_visas_call_91085_60255.mp4"
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="h-full w-full object-cover"
+                              aria-label="VIC Overseas Education Student Visas guidance video"
+                            >
+                              Your browser does not support the video tag.
+                            </video>
+                          </div>
+                          <div className="mt-3 px-2 pb-1">
+                            <div className="flex items-center justify-between">
+                              <p className="text-xs font-extrabold text-vic-ink">Student Visa Guidance</p>
+                              <span className="rounded bg-vic-coral/10 px-1.5 py-0.5 text-[10px] font-bold text-vic-coral">Sound On</span>
+                            </div>
+                            <p className="mt-0.5 text-[11px] text-slate-500">Click to play • Visa Advisory & Mock Interview Prep</p>
+                          </div>
+                        </div>
+                      </div>
                     ) : sec.id === 'scholarships-funding' ? (
                       /* Scholarship Video Card */
                       <div className="flex flex-col items-center">
