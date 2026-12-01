@@ -73,13 +73,15 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <SmoothScrollProvider>
-      <ScrollToTop />
-      <Navbar />
-      <main className="min-h-[calc(100vh-160px)]">
-        <AnimatedRoutes />
-      </main>
-      <Footer />
-      <WhatsAppButton />
+      <div className="min-h-screen flex flex-col">
+        <ScrollToTop />
+        <Navbar />
+        <main className="flex-1">
+          <AnimatedRoutes />
+        </main>
+        <Footer />
+        <WhatsAppButton />
+      </div>
     </SmoothScrollProvider>
   )
 }

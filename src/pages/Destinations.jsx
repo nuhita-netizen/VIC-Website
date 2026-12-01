@@ -57,13 +57,13 @@ export default function Destinations() {
       />
 
       {/* Header Banner */}
-      <section className="relative overflow-hidden bg-vic-lilac/70 py-16 sm:py-20">
+      <section className="page-header-indigo relative overflow-hidden py-16 sm:py-20">
         <div className="container-shell">
-          <p className="eyebrow">GLOBAL CAMPUSES</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-black text-vic-ink tracking-tight">
+          <p className="eyebrow-light">GLOBAL CAMPUSES</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
             Find the Right Country for Your Next Chapter
           </h1>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
             Compare premier education destinations across North America, Europe, Australasia, and Asia. Explore admissions timelines, degree structures, and post-study work visas.
           </p>
 
@@ -79,7 +79,7 @@ export default function Destinations() {
                 placeholder="Search by country, course, or keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-2xl border border-vic-purple/15 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 placeholder-slate-400 shadow-sm focus:border-vic-purple focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                className="w-full rounded-xl border border-white/15 bg-white py-3 pl-11 pr-4 text-sm text-[#14102E] placeholder-slate-400 shadow-sm focus:border-[#CF3828] focus:outline-none focus:ring-2 focus:ring-[#FF9A8B]/40 transition"
               />
             </div>
 
@@ -91,8 +91,8 @@ export default function Destinations() {
                   onClick={() => setSelectedRegion(region)}
                   className={`rounded-xl px-4 py-3 text-xs font-bold transition whitespace-nowrap ${
                     selectedRegion === region
-                      ? 'bg-vic-purple text-white shadow-sm'
-                      : 'bg-white text-slate-700 border border-vic-purple/15 hover:bg-vic-lilac'
+                      ? 'bg-[#CF3828] text-white shadow-sm'
+                      : 'bg-white/10 text-white border border-white/15 hover:bg-white/20'
                   }`}
                 >
                   {region}
@@ -195,28 +195,54 @@ export default function Destinations() {
                   </div>
                 </motion.div>
               ))}
+
+              {/* Fill trailing grid columns on desktop when destination count leaves an incomplete row */}
+              {filteredDestinations.length > 0 && filteredDestinations.length % 3 !== 0 && (
+                <div
+                  className={`hidden lg:flex flex-col justify-between rounded-3xl bg-[#1E1550] p-8 text-white shadow-md ${
+                    filteredDestinations.length % 3 === 1 ? 'lg:col-span-2' : 'lg:col-span-1'
+                  }`}
+                >
+                  <div>
+                    <span className="eyebrow-light">PERSONALISED SHORTLISTING</span>
+                    <h3 className="mt-3 text-2xl font-extrabold text-white">
+                      Exploring Another Country or Specialized Program?
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-white/80 max-w-xl">
+                      Speak 1-on-1 with our study abroad advisors to compare tuition budgets, scholarship eligibility, and post-study work visas tailored to your exact academic profile.
+                    </p>
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <Link
+                      to="/contact#book-counselling"
+                      className="btn-accent py-3 px-6 text-sm font-bold"
+                    >
+                      <span>Book Free Counselling</span>
+                      <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
       </section>
 
-
-
       {/* Bottom CTA Banner */}
-      <section className="section-pad bg-gradient-to-r from-vic-deep to-vic-purple text-white">
+      <section className="section-pad page-header-indigo text-white">
         <div className="container-shell text-center max-w-3xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-widest text-white/80">NEED GUIDANCE?</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-black">
+          <p className="eyebrow-light">NEED GUIDANCE?</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-white">
             Not sure which country suits your profile?
           </h2>
-          <p className="mt-4 text-base text-white/85 leading-relaxed">
+          <p className="mt-4 text-base text-white/80 leading-relaxed">
             Every student has unique academic grades, financial circumstances, and career ambitions. Let our expert counsellors analyze your background and match you with the best study destination.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact#book-counselling"
-              className="btn-light inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold shadow-lg"
+              className="btn-accent inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold"
             >
               <span>Book Profile Evaluation</span>
               <ArrowRight size={16} />
@@ -225,7 +251,7 @@ export default function Destinations() {
               href="https://wa.me/919108560255?text=Hi%20VIC%20Overseas,%20I'm%20not%20sure%20which%20country%20to%20choose.%20Can%20you%20help%20me%20decide?"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline inline-flex items-center gap-2 border-white text-white hover:bg-white hover:text-vic-purple py-3.5 px-6 text-sm font-bold transition"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 text-white hover:bg-white hover:text-[#1E1550] py-3.5 px-6 text-sm font-bold transition"
             >
               <span>Ask on WhatsApp</span>
             </a>

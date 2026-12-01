@@ -64,27 +64,27 @@ export default function Services() {
       />
 
       {/* Header Hero */}
-      <section className="relative overflow-hidden bg-vic-lilac/70 py-16 sm:py-20">
+      <section className="page-header-indigo relative overflow-hidden py-16 sm:py-20">
         <div className="container-shell">
-          <p className="eyebrow">OUR EXPERTISE</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-black text-vic-ink tracking-tight">
+          <p className="eyebrow-light">OUR EXPERTISE</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
             End-to-End Study Abroad Guidance
           </h1>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
             From discovering your ideal career path to arriving on campus, our structured services eliminate ambiguity and maximize your admission and visa success.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#test-preparation"
-              className="btn-primary inline-flex items-center gap-2 py-3 px-6 text-sm font-bold"
+              className="btn-accent inline-flex items-center gap-2 py-3 px-6 text-sm font-bold"
             >
               <span>Book Exam Coaching</span>
               <ArrowRight size={16} />
             </a>
             <Link
               to="/contact#book-counselling"
-              className="btn-outline inline-flex items-center gap-2 py-3 px-6 text-sm font-bold bg-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 py-3 px-6 text-sm font-bold text-white transition hover:bg-white/20"
             >
               <span>Book Free Counselling</span>
             </Link>
@@ -93,7 +93,7 @@ export default function Services() {
       </section>
 
       {/* Sticky Jump-Menu Bar */}
-      <div className="sticky top-[72px] sm:top-[84px] z-30 border-b border-vic-purple/10 bg-white/95 backdrop-blur-md shadow-xs">
+      <div className="sticky top-[72px] z-30 border-b border-[#E5E1F2] bg-white/95 backdrop-blur-md shadow-xs">
         <div className="container-shell">
           <nav className="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar" aria-label="Services jump menu">
             {navItems.map((item) => {
@@ -266,13 +266,18 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {homeHowItWorks.map((st) => (
-              <div key={st.step} className="rounded-3xl bg-white border border-vic-purple/10 p-6 shadow-xs flex flex-col justify-between">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#D6D0E8]">
+            {homeHowItWorks.map((st, i) => (
+              <div
+                key={st.step}
+                className={`border-r border-b border-[#D6D0E8] bg-white p-6 flex flex-col justify-between ${
+                  i === homeHowItWorks.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+                }`}
+              >
                 <div>
-                  <span className="text-3xl font-black text-vic-purple/30">{st.step}</span>
-                  <h3 className="mt-3 font-extrabold text-vic-ink text-base">{st.title}</h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">{st.description}</p>
+                  <span className="font-display text-2xl font-bold text-[#B52D1E]">{st.step}</span>
+                  <h3 className="mt-3 font-bold text-[#14102E] text-base">{st.title}</h3>
+                  <p className="mt-2 text-xs text-[#575273] leading-relaxed">{st.description}</p>
                 </div>
               </div>
             ))}
@@ -281,20 +286,20 @@ export default function Services() {
       </section>
 
       {/* Bottom CTA Banner */}
-      <section className="section-pad bg-gradient-to-r from-vic-deep to-vic-purple text-white">
+      <section className="section-pad page-header-indigo text-white">
         <div className="container-shell text-center max-w-3xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-widest text-white/80">READY TO TAKE ACTION?</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-black">
+          <p className="eyebrow-light">READY TO TAKE ACTION?</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-white">
             Let’s build your study abroad application.
           </h2>
-          <p className="mt-4 text-base text-white/85 leading-relaxed">
+          <p className="mt-4 text-base text-white/80 leading-relaxed">
             Schedule a free initial counselling session with VIC Overseas to explore courses, university shortlists, and test preparation schedules.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact#book-counselling"
-              className="btn-light inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold shadow-lg"
+              className="btn-accent inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold"
             >
               <span>Book Free Consultation</span>
               <ArrowRight size={16} />
@@ -303,7 +308,7 @@ export default function Services() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline inline-flex items-center gap-2 border-white text-white hover:bg-white hover:text-vic-purple py-3.5 px-6 text-sm font-bold transition"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 text-white hover:bg-white hover:text-[#1E1550] py-3.5 px-6 text-sm font-bold transition"
             >
               <span>Chat on WhatsApp</span>
             </a>

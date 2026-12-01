@@ -142,14 +142,14 @@ export default function Contact() {
       />
 
       {/* Header Banner */}
-      <section className="relative overflow-hidden bg-vic-lilac/70 py-16 sm:py-20">
+      <section className="page-header-indigo relative overflow-hidden py-16 sm:py-20">
         <div className="container-shell">
-          <p className="eyebrow">GET IN TOUCH</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-black text-vic-ink tracking-tight">
+          <p className="eyebrow-light">GET IN TOUCH</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
             Let’s Talk About Your Study Abroad Ambitions
           </h1>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
-            Have questions about countries, test prep, universities, or visas? Connect directly with our advisory desk or visit our office in Secunderabad.
+          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
+            Have questions about countries, test prep, universities, or visas? Connect directly with our advisory desk or visit our office in Devarayamjal, Hyderabad.
           </p>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { ArrowUpRight, MapPin, Phone, Mail, Clock } from 'lucide-react'
 import { FaWhatsapp, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
 import { social, whatsappUrl } from '../config/social'
 import { officeContact } from '../data/contact'
@@ -12,31 +12,44 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="bg-[#1E1550] text-white pt-16 pb-12 border-t border-white/10">
+      <footer className="bg-[#130D36] text-white pt-16 pb-10 border-t border-white/10">
         <div className="container-shell grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
             <Link
               to="/"
-              className="inline-block rounded-xl bg-white p-4 shadow-md transition-transform duration-200 hover:scale-[1.02]"
-              aria-label="VIC Overseas Education logo"
+              className="inline-flex items-center gap-3 group"
+              aria-label="VIC – Vidya International Consultants, home"
             >
-              <img
-                src="/images/vic-logo.png"
-                srcSet="/images/vic-logo.png 1x, /images/vic-logo@2x.png 2x"
-                alt="VIC Overseas Education logo"
-                className="h-[52px] sm:h-[64px] w-auto object-contain"
-              />
+              <span className="brand-mark-circle">
+                <img
+                  src="/images/vic-emblem-clean.png"
+                  alt=""
+                  width="40"
+                  height="40"
+                  className="h-full w-full object-contain"
+                />
+              </span>
+              <span className="flex flex-col leading-none gap-1">
+                <strong className="font-display text-2xl font-extrabold tracking-[0.08em] text-white">
+                  VIC
+                </strong>
+                <small className="text-[9px] font-semibold tracking-[0.14em] text-white/70 uppercase">
+                  VIDYA INTERNATIONAL CONSULTANTS
+                </small>
+              </span>
             </Link>
-            <p className="text-xs font-black uppercase tracking-wider text-amber-300">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FF9A8B]">
               Best Guidance for Bright Future
             </p>
-            <p className="text-sm leading-6 text-slate-300">
+            <p className="text-sm leading-7 text-white/70">
               Trusted study abroad consultancy guiding ambitious students from India to prestigious universities across the USA, UK, Canada, Australia, New Zealand, and Europe.
             </p>
             {/* Follow Us Row */}
             <div className="pt-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Connect With Us</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FF9A8B] mb-3">
+                Connect With Us
+              </p>
               <div className="flex items-center gap-3">
                 <a
                   href={whatsappUrl}
@@ -71,8 +84,8 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">Explore</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+            <h3 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FF9A8B]">Explore</h3>
+            <ul className="mt-5 space-y-3 text-sm text-white/75">
               <li>
                 <Link to="/" className="hover:text-white transition">Home</Link>
               </li>
@@ -96,8 +109,8 @@ export default function Footer() {
 
           {/* Services List */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">Our Services</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+            <h3 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FF9A8B]">Our Services</h3>
+            <ul className="mt-5 space-y-3 text-sm text-white/75">
               <li>
                 <Link to="/services#counselling" className="hover:text-white transition">Career & Course Counselling</Link>
               </li>
@@ -123,31 +136,31 @@ export default function Footer() {
           </div>
 
           {/* Contact Details & Visit Us Column */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">Visit Us</h3>
-            <div className="mt-4 space-y-3.5 text-sm text-slate-300">
+          <div className="lg:border-l lg:border-white/15 lg:pl-7">
+            <h3 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FF9A8B]">Get In Touch</h3>
+            <div className="mt-5 space-y-3.5 text-sm text-white/75">
               <div className="flex items-start gap-2.5">
-                <MapPin size={18} className="text-amber-400 shrink-0 mt-0.5" />
+                <MapPin size={18} className="text-[#FF9A8B] shrink-0 mt-0.5" />
                 <a
                   href={officeContact.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-amber-300 transition leading-snug group"
+                  className="hover:text-white transition leading-snug group"
                   aria-label="Open VIC Overseas Devarayamjal office location in Google Maps"
                 >
-                  <span className="font-bold text-white block group-hover:text-amber-300">
+                  <span className="font-bold text-white block group-hover:text-[#FF9A8B]">
                     Area: {officeContact.area}
                   </span>
-                  <span className="text-slate-300">{officeContact.state} {officeContact.postalCode}</span>
-                  <span className="block text-[11px] text-amber-400 font-bold mt-1 group-hover:underline">
+                  <span className="text-white/75">{officeContact.state} {officeContact.postalCode}</span>
+                  <span className="block text-[11px] text-[#FF9A8B] font-bold mt-1 group-hover:underline">
                     Open in Google Maps ↗
                   </span>
                 </a>
               </div>
 
-              <div className="pt-2.5 border-t border-white/10 space-y-2.5">
+              <div className="pt-3 border-t border-white/10 space-y-2.5">
                 <div className="flex items-center gap-2.5">
-                  <Phone size={16} className="text-amber-400 shrink-0" />
+                  <Phone size={16} className="text-[#FF9A8B] shrink-0" />
                   <a href={`tel:${officeContact.phoneTel}`} className="hover:text-white transition font-medium">
                     {officeContact.phone}
                   </a>
@@ -159,26 +172,36 @@ export default function Footer() {
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Mail size={16} className="text-amber-400 shrink-0" />
+                  <Mail size={16} className="text-[#FF9A8B] shrink-0" />
                   <a href={`mailto:${officeContact.email}`} className="hover:text-white transition">
                     {officeContact.email}
                   </a>
                 </div>
                 <div className="flex items-start gap-2.5 pt-1">
-                  <Clock size={16} className="text-slate-400 shrink-0 mt-0.5" />
-                  <span className="text-xs text-slate-300 leading-relaxed">
+                  <Clock size={16} className="text-white/55 shrink-0 mt-0.5" />
+                  <span className="text-xs text-white/70 leading-relaxed">
                     {officeContact.hours.weekdays}<br />
                     {officeContact.hours.saturday}
                   </span>
                 </div>
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  to="/contact#book-counselling"
+                  className="btn-accent inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold"
+                >
+                  <span>Talk to VIC</span>
+                  <ArrowUpRight size={15} />
+                </Link>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Sub-bar */}
-        <div className="container-shell mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} VIC Overseas Education. All rights reserved.</p>
+        <div className="container-shell mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
+          <p>© {new Date().getFullYear()} VIC – Vidya International Consultants. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <button
               type="button"

@@ -69,13 +69,13 @@ export default function About() {
       />
 
       {/* Header Banner */}
-      <section className="relative overflow-hidden bg-vic-lilac/70 py-16 sm:py-20">
+      <section className="page-header-indigo relative overflow-hidden py-16 sm:py-20">
         <div className="container-shell">
-          <p className="eyebrow">ABOUT VIC OVERSEAS</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-black text-vic-ink tracking-tight">
+          <p className="eyebrow-light">ABOUT VIC OVERSEAS</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
             Guiding Ambitious Minds Toward Global Horizons
           </h1>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
+          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
             Founded with a commitment to integrity, VIC Overseas Education provides genuine, structured counselling to help Indian students navigate admissions and visas for premier global universities.
           </p>
         </div>
@@ -270,26 +270,27 @@ export default function About() {
       </section>
 
       {/* Reviews Strip */}
-      <section className="section-pad bg-[#F9F8FD] border-t border-vic-purple/10">
+      <section className="py-12 bg-[#F4F2FA] border-t border-[#E5E1F2]">
         <div className="container-shell">
           <GoogleReviews compact={true} />
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="section-pad bg-gradient-to-r from-vic-deep to-vic-purple text-white">
+      <section className="section-pad page-header-indigo text-white">
         <div className="container-shell text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-black">
+          <p className="eyebrow-light">START WITH CONFIDENCE</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-white">
             Experience the VIC Overseas Difference
           </h2>
-          <p className="mt-4 text-base text-white/85 leading-relaxed">
+          <p className="mt-4 text-base text-white/80 leading-relaxed">
             Take the first step towards your international degree with mentors who put your career first.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact#book-counselling"
-              className="btn-light inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold shadow-lg"
+              className="btn-accent inline-flex items-center gap-2 py-3.5 px-7 text-sm font-bold"
             >
               <span>Book Free Consultation</span>
               <ArrowRight size={16} />
@@ -298,7 +299,7 @@ export default function About() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline inline-flex items-center gap-2 border-white text-white hover:bg-white hover:text-vic-purple py-3.5 px-6 text-sm font-bold transition"
+              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 text-white hover:bg-white hover:text-[#1E1550] py-3.5 px-6 text-sm font-bold transition"
             >
               <span>Chat on WhatsApp</span>
             </a>

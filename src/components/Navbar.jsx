@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, ArrowRight } from 'lucide-react'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { FaWhatsapp, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
 import { social, whatsappUrl } from '../config/social'
@@ -35,41 +35,51 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      style={{ backgroundColor: scrolled ? 'rgba(30, 21, 80, 0.97)' : 'rgba(30, 21, 80, 0.94)' }}
+      className={`sticky top-0 z-40 border-b transition-all duration-300 backdrop-blur-lg ${
         scrolled
-          ? 'border-b border-vic-purple/10 bg-white/95 backdrop-blur-md shadow-sm'
-          : 'border-b border-transparent bg-white/80 backdrop-blur-sm'
+          ? 'border-white/15 shadow-lg'
+          : 'border-white/10'
       }`}
     >
-      <div
-        className={`container-shell flex items-center justify-between gap-5 transition-all duration-300 ${
-          scrolled ? 'h-[72px]' : 'h-[84px]'
-        }`}
-      >
-        {/* Brand Logo & Tagline */}
+      <div className="container-shell flex h-[72px] items-center justify-between gap-5">
+        {/* Brand Emblem & Lockup */}
         <Link
           to="/"
-          className="flex shrink-0 items-center py-2 px-1 group"
+          className="flex shrink-0 items-center gap-3 group"
           onClick={() => setOpen(false)}
-          aria-label="VIC Overseas home"
+          aria-label="VIC – Vidya International Consultants, home"
         >
-          <img
-            src="/images/vic-logo.png"
-            srcSet="/images/vic-logo.png 1x, /images/vic-logo@2x.png 2x"
-            alt="VIC Overseas Education logo"
-            className="h-[40px] sm:h-[48px] w-auto object-contain transition-all duration-300"
-          />
+          <span className="brand-mark-circle transition-transform duration-200 group-hover:scale-105">
+            <img
+              src="/images/vic-emblem-clean.png"
+              alt=""
+              width="40"
+              height="40"
+              className="h-full w-full object-contain"
+            />
+          </span>
+          <span className="flex flex-col leading-none gap-1 text-white">
+            <strong className="font-display text-[21px] sm:text-[23px] font-extrabold tracking-[0.08em]">
+              VIC
+            </strong>
+            <small className="text-[8px] sm:text-[9px] font-semibold tracking-[0.14em] text-white/75 uppercase">
+              VIDYA INTERNATIONAL CONSULTANTS
+            </small>
+          </span>
         </Link>
 
-        {/* Desktop Navigation (5 links + CTA) */}
-        <nav className="hidden items-center gap-1.5 lg:flex">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {links.map(([label, path]) => (
             <NavLink
               key={path}
               to={path}
               className={({ isActive }) =>
-                `relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
-                  isActive ? 'text-vic-purple font-bold' : 'text-slate-700 hover:text-vic-purple hover:bg-vic-lilac/40'
+                `relative px-3.5 py-2 text-[13px] font-semibold transition-colors duration-200 ${
+                  isActive
+                    ? 'text-[#FF9A8B]'
+                    : 'text-white/85 hover:text-[#FF9A8B]'
                 }`
               }
             >
@@ -78,9 +88,9 @@ export default function Navbar() {
                   <span className="relative z-10">{label}</span>
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-pill"
-                      className="absolute inset-0 z-0 rounded-xl bg-vic-lilac/70 border border-vic-purple/15"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      layoutId="nav-active-underline"
+                      className="absolute bottom-0 left-3.5 right-3.5 h-[2px] rounded-full bg-[#CF3828]"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                     />
                   )}
                 </>
@@ -91,14 +101,14 @@ export default function Navbar() {
           <motion.div
             whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
             whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
-            className="ml-3"
+            className="ml-4"
           >
             <Link
               to="/contact#book-counselling"
-              className="btn-primary inline-flex items-center gap-2 py-2.5 px-5 text-sm font-bold shadow-md hover:shadow-lg"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-[#1E1550] shadow-md transition hover:bg-[#F1EFFD] hover:-translate-y-0.5 whitespace-nowrap"
             >
-              <span>Book Free Counselling</span>
-              <ArrowRight size={15} />
+              <span>Book a Consultation</span>
+              <ArrowUpRight size={15} className="text-[#B52D1E]" />
             </Link>
           </motion.div>
         </nav>
@@ -109,7 +119,7 @@ export default function Navbar() {
           onClick={() => setOpen(!open)}
           aria-label={open ? 'Close main navigation' : 'Open main navigation'}
           aria-expanded={open}
-          className="flex h-11 w-11 items-center justify-center rounded-2xl border border-vic-purple/15 bg-white text-vic-purple transition hover:bg-vic-lilac lg:hidden focus:outline-none focus:ring-2 focus:ring-vic-purple/30"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:bg-white/15 lg:hidden focus:outline-none focus:ring-2 focus:ring-[#FF9A8B]"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -123,7 +133,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden border-b border-vic-purple/10 bg-white shadow-xl lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-[#1E1550] shadow-2xl lg:hidden"
           >
             <div className="container-shell space-y-1 py-5">
               {links.map(([label, path], idx) => (
@@ -137,15 +147,15 @@ export default function Navbar() {
                     to={path}
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center justify-between rounded-xl px-4 py-3 text-base font-bold transition ${
+                      `flex items-center justify-between border-b border-white/10 px-2 py-3.5 text-sm font-semibold transition ${
                         isActive
-                          ? 'bg-vic-purple text-white'
-                          : 'text-slate-800 hover:bg-vic-lilac hover:text-vic-purple'
+                          ? 'text-[#FF9A8B]'
+                          : 'text-white/90 hover:text-[#FF9A8B]'
                       }`
                     }
                   >
                     <span>{label}</span>
-                    <ArrowRight size={16} className="opacity-70" />
+                    <ArrowUpRight size={16} className="opacity-70" />
                   </NavLink>
                 </motion.div>
               ))}
@@ -154,41 +164,41 @@ export default function Navbar() {
                 <Link
                   to="/contact#book-counselling"
                   onClick={() => setOpen(false)}
-                  className="btn-primary flex w-full items-center justify-center gap-2 py-3.5 text-center font-bold text-base"
+                  className="btn-accent flex w-full items-center justify-center gap-2 py-3.5 text-center font-bold text-sm"
                 >
-                  <span>Book Free Counselling</span>
-                  <ArrowRight size={16} />
+                  <span>Book a Consultation</span>
+                  <ArrowUpRight size={16} />
                 </Link>
               </div>
 
               {/* Mobile Social Bar */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-around">
+              <div className="pt-4 border-t border-white/10 flex items-center justify-around">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open VIC Overseas on WhatsApp"
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white transition"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-[#25D366] hover:border-[#25D366] transition"
                 >
-                  <FaWhatsapp size={20} />
+                  <FaWhatsapp size={19} />
                 </a>
                 <a
                   href={social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open VIC Overseas on Instagram"
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E4405F]/10 text-[#E4405F] hover:bg-[#E4405F] hover:text-white transition"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-[#E4405F] hover:border-[#E4405F] transition"
                 >
-                  <FaInstagram size={19} />
+                  <FaInstagram size={18} />
                 </a>
                 <a
                   href={social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open VIC Overseas on LinkedIn"
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] transition"
                 >
-                  <FaLinkedinIn size={18} />
+                  <FaLinkedinIn size={17} />
                 </a>
               </div>
             </div>
