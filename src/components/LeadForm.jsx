@@ -9,13 +9,13 @@ const initial = { name: '', phone: '', email: '', country: '', intake: '', testS
 export default function LeadForm() {
   const [form, setForm] = useState(initial)
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
+  const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('')
   const shouldReduceMotion = useReducedMotion()
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  async function submit(e) {
+  function submit(e) {
     e.preventDefault()
     setError('')
 
@@ -24,53 +24,20 @@ export default function LeadForm() {
       return setError('Please enter a valid 10-digit Indian mobile number.')
     }
 
-    setLoading(true)
+    const message =
+      `Hi VIC Overseas! I would like to book free counselling:\n` +
+      `Name: ${form.name}\n` +
+      `Phone: ${form.phone}\n` +
+      `Email: ${form.email}\n` +
+      `Preferred Country: ${form.country}\n` +
+      `Intake: ${form.intake || 'Not specified'}\n` +
+      `Test Score: ${form.testScore || 'Not provided'}`
 
-    try {
-      const endpoint = import.meta.env.VITE_LEAD_API_URL || 'https://formsubmit.co/ajax/apply@vicoverseas.com'
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name: form.name,
-          phone: form.phone,
-          email: form.email,
-          country: form.country,
-          intake: form.intake,
-          testScore: form.testScore || 'Not provided',
-          _subject: `VIC Overseas Free Counselling: ${form.name} (${form.country})`,
-          _replyto: form.email,
-          _captcha: 'false',
-          recipient: 'apply@vicoverseas.com'
-        })
-      })
-
-      if (!response.ok) {
-        throw new Error('Submission error')
-      }
-
-      setSent(true)
-      setForm(initial)
-    } catch {
-      // Graceful fallback to email client and WhatsApp if direct network dispatch fails
-      const mailtoSubject = encodeURIComponent(`Counselling Request - ${form.name}`)
-      const mailtoBody = encodeURIComponent(
-        `Hello VIC Overseas,\n\nI would like to request free counselling:\n` +
-        `Name: ${form.name}\n` +
-        `Phone: ${form.phone}\n` +
-        `Email: ${form.email}\n` +
-        `Destination: ${form.country}\n` +
-        `Intake: ${form.intake}\n` +
-        `Test Score: ${form.testScore || 'Not provided'}`
-      )
-      window.location.href = `mailto:apply@vicoverseas.com?subject=${mailtoSubject}&body=${mailtoBody}`
-      setSent(true)
-    } finally {
-      setLoading(false)
-    }
+    const waLink = getWhatsAppUrl(message)
+    setSubmittedWhatsAppUrl(waLink)
+    window.open(waLink, '_blank', 'noopener,noreferrer')
+    setSent(true)
+    setForm(initial)
   }
 
   const customWhatsAppMsg = `Hi VIC Overseas! I would like to book free counselling.\nName: ${form.name || 'Student'}\nPreferred Country: ${form.country || 'To discuss'}`
@@ -88,23 +55,22 @@ export default function LeadForm() {
           </div>
           <h3 className="mt-4 text-2xl font-extrabold text-vic-ink">Thank you for reaching out!</h3>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Your enquiry details have been sent to{' '}
-            <strong className="text-vic-purple">apply@vicoverseas.com</strong>.
-            Our counselling advisors will connect with you shortly.
+            Your enquiry details are ready on WhatsApp (<strong className="text-vic-purple">+91 91085 60255</strong>).
+            Press send in WhatsApp and our counselling advisors will connect with you shortly.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button className="btn-outline" onClick={() => setSent(false)}>
               Submit another enquiry
             </button>
             <a
-              href={getWhatsAppUrl(customWhatsAppMsg)}
+              href={submittedWhatsAppUrl || getWhatsAppUrl(customWhatsAppMsg)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with VIC Overseas on WhatsApp"
               className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-extrabold text-white shadow-md transition hover:scale-105"
             >
               <FaWhatsapp size={17} />
-              Connect on WhatsApp now
+              Open WhatsApp Enquiry
             </a>
           </div>
         </motion.div>
@@ -197,50 +163,20 @@ export default function LeadForm() {
               </p>
             )}
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <motion.button
-                className="btn-primary group w-full justify-center"
-                type="submit"
-                disabled={loading}
-                whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}
-                whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-                transition={{ duration: 0.15 }}
-              >
-                {loading ? (
-                  <>
-                    <Loader2 size={17} className="animate-spin" />
-                    <span>Submitting...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Request Free Counselling</span>
-                    <ArrowRight
-                      size={17}
-                      className="transition-transform duration-200 group-hover:translate-x-[3px]"
-                    />
-                  </>
-                )}
-              </motion.button>
-
-              {/* Secondary WhatsApp button beside form */}
-              <motion.a
-                href={getWhatsAppUrl(customWhatsAppMsg)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat with VIC Overseas on WhatsApp instead"
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#25D366] bg-white px-5 py-3 text-xs font-extrabold text-slate-800 transition hover:bg-[#25D366] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#25D366]"
-                whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}
-                whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-                transition={{ duration: 0.15 }}
-              >
-                <FaWhatsapp size={18} className="text-[#25D366] group-hover:text-white" />
-                <span>Chat on WhatsApp instead</span>
-              </motion.a>
-            </div>
+            <motion.button
+              className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1fb858] px-6 py-3.5 text-sm sm:text-base font-extrabold text-white shadow-md hover:shadow-lg transition"
+              type="submit"
+              whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
+              whileTap={shouldReduceMotion ? {} : { scale: 0.98 }}
+              transition={{ duration: 0.15 }}
+            >
+              <FaWhatsapp size={20} />
+              <span>Send Enquiry on WhatsApp</span>
+              <ArrowRight size={17} />
+            </motion.button>
 
             <p className="mt-3 text-center text-xs leading-5 text-slate-500">
-              Enquiry data is dispatched directly to{' '}
-              <strong className="text-slate-700">apply@vicoverseas.com</strong>. By submitting, you agree to be contacted by VIC Overseas regarding your enquiry.
+              Your details will open directly in WhatsApp (<strong className="text-slate-700">+91 91085 60255</strong>) for an immediate reply from our counsellors.
             </p>
           </div>
         </form>

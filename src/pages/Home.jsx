@@ -500,7 +500,7 @@ export default function Home() {
               </div>
               <div className="flex items-start gap-3 text-sm font-medium text-white/90">
                 <CheckCircle2 size={18} className="text-[#FF9A8B] shrink-0 mt-0.5" />
-                <span>Enquiries delivered directly to <strong className="text-[#FF9A8B] font-bold">apply@vicoverseas.com</strong></span>
+                <span>Direct WhatsApp & phone connect at <strong className="text-[#FF9A8B] font-bold">+91 91085 60255</strong></span>
               </div>
               <div className="flex items-start gap-3 text-sm font-medium text-white/90">
                 <CheckCircle2 size={18} className="text-[#FF9A8B] shrink-0 mt-0.5" />
