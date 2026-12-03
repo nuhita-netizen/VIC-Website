@@ -3,9 +3,11 @@ import { motion, useReducedMotion } from 'framer-motion'
 import {
   MapPin,
   Phone,
+  Mail,
   Clock,
   ArrowRight,
   CheckCircle2,
+  Loader2,
   MessageSquare,
   HelpCircle
 } from 'lucide-react'
@@ -44,6 +46,7 @@ export default function Contact() {
     message: ''
   })
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
   const [submittedName, setSubmittedName] = useState('')
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('')
@@ -65,7 +68,16 @@ export default function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  function handleSubmit(e) {
+  const buildWhatsAppMessage = () =>
+    `Hi VIC Overseas! I would like to book a free counselling session:\n` +
+    `Name: ${form.name || 'Student'}\n` +
+    `Phone: ${form.phone || 'Not provided'}\n` +
+    `Email: ${form.email || 'Not provided'}\n` +
+    `Preferred Country: ${form.country || 'Not specified'}\n` +
+    `Course Level: ${form.courseLevel}\n` +
+    `Message: ${form.message || 'No additional message provided'}`
+
+  async function handleSubmit(e) {
     e.preventDefault()
     setError('')
 
@@ -78,28 +90,52 @@ export default function Contact() {
       return setError('Please enter a valid 10-digit Indian mobile number.')
     }
 
-    const message =
-      `Hi VIC Overseas! I would like to book a free counselling session:\n` +
-      `Name: ${form.name}\n` +
-      `Phone: ${form.phone}\n` +
-      `Email: ${form.email || 'Not provided'}\n` +
-      `Preferred Country: ${form.country || 'Not specified'}\n` +
-      `Course Level: ${form.courseLevel}\n` +
-      `Message: ${form.message || 'No additional message provided'}`
-
-    const waLink = getWhatsAppUrl(message)
+    const waLink = getWhatsAppUrl(buildWhatsAppMessage())
     setSubmittedName(form.name)
     setSubmittedWhatsAppUrl(waLink)
-    window.open(waLink, '_blank', 'noopener,noreferrer')
-    setSent(true)
-    setForm({
-      name: '',
-      phone: '',
-      email: '',
-      country: '',
-      courseLevel: 'Masters / Postgraduate',
-      message: ''
-    })
+    setLoading(true)
+
+    try {
+      const endpoint = import.meta.env.VITE_LEAD_API_URL || '/api/send-enquiry'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          inquiryType: 'Contact Page Counselling Booking',
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          country: form.country || 'Not specified',
+          courseLevel: form.courseLevel,
+          message: form.message || 'No additional message provided'
+        })
+      })
+
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Could not send email right now.')
+      }
+
+      setSent(true)
+      setForm({
+        name: '',
+        phone: '',
+        email: '',
+        country: '',
+        courseLevel: 'Masters / Postgraduate',
+        message: ''
+      })
+    } catch (err) {
+      setError(
+        err?.message ||
+          'Could not send email right now. Please tap "Send on WhatsApp" below or call +91 91085 60255.'
+      )
+    } finally {
+      setLoading(false)
+    }
   }
 
   const customWhatsAppMsg = `Hi VIC Overseas! I would like to book a free counselling session.\nName: ${form.name || 'Student'}\nPreferred Country: ${form.country || 'To discuss'}\nLevel: ${form.courseLevel}`
@@ -135,7 +171,7 @@ export default function Contact() {
                 Book Your Free Counselling Session
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-slate-500">
-                Instant booking via WhatsApp (<span className="font-semibold text-vic-purple">+91 91085 60255</span>)
+                All enquiries delivered directly to <span className="font-semibold text-vic-purple">apply@vicoverseas.com</span>
               </p>
 
               {sent ? (
@@ -147,22 +183,22 @@ export default function Contact() {
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                     <CheckCircle2 size={44} />
                   </div>
-                  <h3 className="mt-4 text-2xl font-extrabold text-vic-ink">Enquiry Ready on WhatsApp!</h3>
+                  <h3 className="mt-4 text-2xl font-extrabold text-vic-ink">Enquiry Received!</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 max-w-md mx-auto">
-                    Thank you, <strong className="text-vic-ink">{submittedName || 'Student'}</strong>. Your consultation details are pre-filled on WhatsApp (<strong className="text-vic-purple">+91 91085 60255</strong>). Send the message there and our senior advisors will connect with you shortly.
+                    Thank you, <strong className="text-vic-ink">{submittedName || 'Student'}</strong>. Your consultation details have been delivered to <strong className="text-vic-purple">apply@vicoverseas.com</strong>. One of our senior advisors will contact you shortly.
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
                     <button onClick={() => setSent(false)} className="btn-outline">
                       Submit another enquiry
                     </button>
                     <a
-                      href={submittedWhatsAppUrl || getWhatsAppUrl(customWhatsAppMsg)}
+                      href={submittedWhatsAppUrl || getWhatsAppUrl(buildWhatsAppMessage())}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-primary inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a]"
                     >
                       <FaWhatsapp size={18} />
-                      <span>Open WhatsApp Enquiry</span>
+                      <span>Chat on WhatsApp</span>
                     </a>
                   </div>
                 </motion.div>
@@ -273,15 +309,34 @@ export default function Contact() {
                     />
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1fb858] px-6 py-3.5 text-base font-extrabold text-white shadow-md hover:shadow-lg transition"
+                      disabled={loading}
+                      className="btn-primary flex-1 justify-center py-3.5 text-base font-bold shadow-md hover:shadow-lg disabled:opacity-60"
                     >
-                      <FaWhatsapp size={20} />
-                      <span>Send Counselling Request on WhatsApp</span>
-                      <ArrowRight size={17} />
+                      {loading ? (
+                        <>
+                          <Loader2 size={18} className="animate-spin mr-2" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Book Free Counselling Session</span>
+                          <ArrowRight size={17} className="ml-1" />
+                        </>
+                      )}
                     </button>
+
+                    <a
+                      href={getWhatsAppUrl(buildWhatsAppMessage())}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white py-3.5 px-5 text-sm font-extrabold shadow-sm transition"
+                    >
+                      <FaWhatsapp size={18} />
+                      <span>Send on WhatsApp</span>
+                    </a>
                   </div>
                 </form>
               )}
@@ -319,6 +374,19 @@ export default function Contact() {
                   <div>
                     <span className="block text-xs text-slate-500 font-semibold">WhatsApp Chat</span>
                     <strong className="text-vic-ink">+91 91085 60255 (Instant Reply)</strong>
+                  </div>
+                </a>
+
+                <a
+                  href="mailto:apply@vicoverseas.com"
+                  className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-200/80 hover:border-vic-purple transition group"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vic-lilac text-vic-purple group-hover:bg-vic-purple group-hover:text-white transition">
+                    <Mail size={18} />
+                  </span>
+                  <div>
+                    <span className="block text-xs text-slate-500 font-semibold">Admissions Email</span>
+                    <strong className="text-vic-ink">apply@vicoverseas.com</strong>
                   </div>
                 </a>
               </div>

@@ -32,6 +32,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
     currentLevel: ''
   })
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('')
   const shouldReduceMotion = useReducedMotion()
@@ -50,7 +51,17 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
     }
   }
 
-  function submit(e) {
+  const buildWhatsAppMessage = () =>
+    `Hi VIC Overseas! I would like to book ${form.exam || 'Exam'} coaching:\n` +
+    `Name: ${form.name || 'Student'}\n` +
+    `Phone: ${form.phone || 'Not provided'}\n` +
+    `Email: ${form.email || 'Not provided'}\n` +
+    `Target Exam: ${form.exam}\n` +
+    `Preferred Mode: ${form.mode}\n` +
+    `Target Score: ${form.targetScore || 'Not specified'}\n` +
+    `Current Level: ${form.currentLevel || 'Not specified'}`
+
+  async function submit(e) {
     e.preventDefault()
     setError('')
 
@@ -63,32 +74,54 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
       return setError('Please enter a valid 10-digit Indian mobile number.')
     }
 
-    const message =
-      `Hi VIC Overseas! I would like to book ${form.exam} coaching:\n` +
-      `Name: ${form.name}\n` +
-      `Phone: ${form.phone}\n` +
-      `Email: ${form.email || 'Not provided'}\n` +
-      `Target Exam: ${form.exam}\n` +
-      `Preferred Mode: ${form.mode}\n` +
-      `Target Score: ${form.targetScore || 'Not specified'}\n` +
-      `Current Level: ${form.currentLevel || 'Not specified'}`
-
-    const waLink = getWhatsAppUrl(message)
+    const waLink = getWhatsAppUrl(buildWhatsAppMessage())
     setSubmittedWhatsAppUrl(waLink)
-    window.open(waLink, '_blank', 'noopener,noreferrer')
-    setSent(true)
-    setForm({
-      name: '',
-      phone: '',
-      email: '',
-      exam: 'IELTS',
-      mode: 'Online Live Interactive Classes',
-      targetScore: '',
-      currentLevel: ''
-    })
-  }
+    setLoading(true)
 
-  const customWhatsAppMsg = `Hi VIC Overseas! I would like to book ${form.exam || 'Exam'} preparation coaching.\nName: ${form.name || 'Student'}\nMode: ${form.mode}`
+    try {
+      const endpoint = import.meta.env.VITE_LEAD_API_URL || '/api/send-enquiry'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          inquiryType: 'Exam Coaching & Preparation',
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          exam: form.exam,
+          preferredMode: form.mode,
+          targetScore: form.targetScore || 'Not specified',
+          currentLevel: form.currentLevel || 'Not specified'
+        })
+      })
+
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Could not send email right now.')
+      }
+
+      setSent(true)
+      setForm({
+        name: '',
+        phone: '',
+        email: '',
+        exam: 'IELTS',
+        mode: 'Online Live Interactive Classes',
+        targetScore: '',
+        currentLevel: ''
+      })
+    } catch (err) {
+      setError(
+        err?.message ||
+          'Could not send email right now. Please tap "Send on WhatsApp" below or call +91 91085 60255.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className="rounded-3xl bg-white p-6 shadow-soft sm:p-8 border border-vic-purple/10">
@@ -101,24 +134,25 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
             <CheckCircle2 size={44} />
           </div>
-          <h3 className="mt-4 text-2xl font-extrabold text-vic-ink">Booking Request Ready!</h3>
+          <h3 className="mt-4 text-2xl font-extrabold text-vic-ink">Booking Request Sent!</h3>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Your exam preparation details are pre-filled on WhatsApp (<strong className="text-vic-purple">+91 91085 60255</strong>).
-            Send the message in WhatsApp to receive batch schedules and diagnostic test details.
+            Your exam preparation enquiry has been sent to{' '}
+            <strong className="text-vic-purple">apply@vicoverseas.com</strong>.
+            Our mentors will contact you shortly with batch schedules and diagnostic test details.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button className="btn-outline" onClick={() => setSent(false)}>
               Book another exam session
             </button>
             <a
-              href={submittedWhatsAppUrl || getWhatsAppUrl(customWhatsAppMsg)}
+              href={submittedWhatsAppUrl || getWhatsAppUrl(buildWhatsAppMessage())}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Confirm booking on WhatsApp"
               className="btn-primary inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a]"
             >
               <FaWhatsapp size={18} />
-              <span>Open WhatsApp Booking</span>
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </motion.div>
@@ -132,7 +166,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
             Register for Coaching & Diagnostic Test
           </h3>
           <p className="text-xs text-slate-500">
-            Instant booking via WhatsApp (<span className="font-semibold text-vic-purple">+91 91085 60255</span>)
+            Delivered directly to <span className="font-semibold text-vic-purple">apply@vicoverseas.com</span>
           </p>
 
           {error && (
@@ -257,17 +291,39 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <motion.button
               type="submit"
+              disabled={loading}
               whileHover={shouldReduceMotion ? {} : { scale: 1.01 }}
               whileTap={shouldReduceMotion ? {} : { scale: 0.99 }}
-              className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1fb858] px-6 py-3.5 text-base font-extrabold text-white shadow-md hover:shadow-lg transition"
+              className="btn-primary flex-1 justify-center py-3.5 text-base font-bold shadow-md hover:shadow-lg disabled:opacity-60"
             >
-              <FaWhatsapp size={20} />
-              <span>Book {form.exam} Coaching on WhatsApp</span>
-              <ArrowRight size={17} />
+              {loading ? (
+                <>
+                  <Loader2 size={18} className="animate-spin mr-2" />
+                  <span>Sending...</span>
+                </>
+              ) : (
+                <>
+                  <span>Book {form.exam} Coaching</span>
+                  <ArrowRight size={17} className="ml-1" />
+                </>
+              )}
             </motion.button>
+
+            <motion.a
+              href={getWhatsAppUrl(buildWhatsAppMessage())}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Send booking on WhatsApp"
+              whileHover={shouldReduceMotion ? {} : { scale: 1.01 }}
+              whileTap={shouldReduceMotion ? {} : { scale: 0.99 }}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white py-3.5 px-5 text-sm font-extrabold shadow-sm transition"
+            >
+              <FaWhatsapp size={18} />
+              <span>Send on WhatsApp</span>
+            </motion.a>
           </div>
 
           <p className="text-center text-[11px] text-slate-400 mt-2">

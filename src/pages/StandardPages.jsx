@@ -715,6 +715,12 @@ export function Contact() {
                 </a>
               </p>
               <p>
+                <strong className="block text-vic-ink">Email for Admissions</strong>
+                <a href="mailto:apply@vicoverseas.com" className="text-vic-purple font-semibold hover:underline">
+                  apply@vicoverseas.com
+                </a>
+              </p>
+              <p>
                 <strong className="block text-vic-ink">Website</strong>
                 <a
                   href={social.website}

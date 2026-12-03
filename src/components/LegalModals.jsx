@@ -69,7 +69,7 @@ export function PrivacyModal({ isOpen, onClose }) {
             </p>
             <h3 className="font-bold text-vic-ink text-base">4. Contact & Inquiries</h3>
             <p>
-              For privacy queries or to request deletion of your records, reach us on phone or WhatsApp at <span className="font-semibold text-vic-purple">+91 91085 60255</span>.
+              For privacy queries or to request deletion of your records, reach us at <span className="font-semibold text-vic-purple">apply@vicoverseas.com</span> or on phone/WhatsApp at <span className="font-semibold text-vic-purple">+91 91085 60255</span>.
             </p>
           </div>
 

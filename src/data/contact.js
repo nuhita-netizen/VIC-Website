@@ -22,6 +22,7 @@ export const officeContact = {
 
   phone: '+91 91085 60255',
   phoneTel: '+919108560255',
+  email: 'apply@vicoverseas.com',
   whatsappUrl: 'https://wa.me/919108560255?text=Hi%20VIC%20Overseas,%20I%20would%20like%20to%20visit%20your%20office%20in%20Devarayamjal.',
 
   // Editable Office Hours
@@ -39,6 +40,7 @@ export const officeContact = {
     name: 'VIC Overseas Education',
     image: 'https://vicoverseas.com/images/vic-emblem-512.png',
     telephone: '+919108560255',
+    email: 'apply@vicoverseas.com',
     url: 'https://vicoverseas.com',
     address: {
       '@type': 'PostalAddress',
