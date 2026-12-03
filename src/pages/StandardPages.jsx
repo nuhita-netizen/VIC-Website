@@ -715,12 +715,6 @@ export function Contact() {
                 </a>
               </p>
               <p>
-                <strong className="block text-vic-ink">Email for Admissions</strong>
-                <a href="mailto:apply@vicoverseas.com" className="text-vic-purple font-semibold hover:underline">
-                  apply@vicoverseas.com
-                </a>
-              </p>
-              <p>
                 <strong className="block text-vic-ink">Website</strong>
                 <a
                   href={social.website}
@@ -801,8 +795,8 @@ export function Contact() {
           <div className="service-card shadow-sm">
             <h2 className="text-2xl font-black text-vic-ink">Request a counselling session</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              Share your details using our enquiry form on the home page or send your enquiry directly to{' '}
-              <strong className="text-vic-purple">apply@vicoverseas.com</strong>.
+              Share your details using our enquiry form on the home page or connect directly on WhatsApp at{' '}
+              <strong className="text-vic-purple">+91 91085 60255</strong>.
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <motion.a

@@ -3,11 +3,9 @@ import { motion, useReducedMotion } from 'framer-motion'
 import {
   MapPin,
   Phone,
-  Mail,
   Clock,
   ArrowRight,
   CheckCircle2,
-  Loader2,
   MessageSquare,
   HelpCircle
 } from 'lucide-react'
@@ -321,19 +319,6 @@ export default function Contact() {
                   <div>
                     <span className="block text-xs text-slate-500 font-semibold">WhatsApp Chat</span>
                     <strong className="text-vic-ink">+91 91085 60255 (Instant Reply)</strong>
-                  </div>
-                </a>
-
-                <a
-                  href="mailto:apply@vicoverseas.com"
-                  className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-200/80 hover:border-vic-purple transition group"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vic-lilac text-vic-purple group-hover:bg-vic-purple group-hover:text-white transition">
-                    <Mail size={18} />
-                  </span>
-                  <div>
-                    <span className="block text-xs text-slate-500 font-semibold">Admissions Email</span>
-                    <strong className="text-vic-ink">apply@vicoverseas.com</strong>
                   </div>
                 </a>
               </div>

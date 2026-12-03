@@ -5,8 +5,7 @@ export const social = {
   whatsappMessage: "Hi VIC Overseas, I'd like to know more about studying abroad.",
   phoneDisplay: '+91 91085 60255',
   phoneTel: '+919108560255',
-  website: 'https://vicoverseas.com',
-  counsellingEmail: 'apply@vicoverseas.com'
+  website: 'https://vicoverseas.com'
 }
 
 export const whatsappUrl = `https://wa.me/${social.whatsappNumber}?text=${encodeURIComponent(social.whatsappMessage)}`

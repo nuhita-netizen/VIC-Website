@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { ArrowUpRight, MapPin, Phone, Clock } from 'lucide-react'
 import { FaWhatsapp, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
 import { social, whatsappUrl } from '../config/social'
 import { officeContact } from '../data/contact'
@@ -169,12 +169,6 @@ export default function Footer() {
                   <FaWhatsapp size={16} className="text-[#25D366] shrink-0" />
                   <a href={officeContact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition">
                     WhatsApp Chat (+91 91085 60255)
-                  </a>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Mail size={16} className="text-[#FF9A8B] shrink-0" />
-                  <a href={`mailto:${officeContact.email}`} className="hover:text-white transition">
-                    {officeContact.email}
                   </a>
                 </div>
                 <div className="flex items-start gap-2.5 pt-1">
