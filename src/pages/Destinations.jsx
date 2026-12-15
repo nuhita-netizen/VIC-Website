@@ -71,7 +71,7 @@ export default function Destinations() {
       {/* Warm Espresso-to-Golden-Amber Hero Header */}
       <section className="hero-haven editorial-grid-bg relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-18">
         <div
-          className="pointer-events-none absolute -top-20 right-[8%] h-[420px] w-[420px] rounded-full bg-[#C82828]/25 blur-3xl"
+          className="pointer-events-none absolute -top-20 right-[8%] h-[420px] w-[420px] rounded-full bg-[#2563EB]/25 blur-3xl"
           aria-hidden="true"
         />
         <div className="container-shell relative z-10">
@@ -170,7 +170,7 @@ export default function Destinations() {
               </button>
             </div>
           ) : (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 auto-grid">
               {filteredDestinations.map((c, i) => (
                 <motion.button
                   key={c.slug}
@@ -212,34 +212,12 @@ export default function Destinations() {
                     </div>
                   </div>
 
-                  {/* Card Body */}
+                  {/* Card Body (clean — country tags removed) */}
                   <div className="p-6 flex flex-col flex-1 justify-between w-full">
                     <div>
                       <p className="text-sm leading-relaxed text-[#475569] line-clamp-2">
                         {c.summary}
                       </p>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {c.includedCountries ? (
-                          c.includedCountries.map((sub) => (
-                            <span
-                              key={sub.name}
-                              className="rounded-none bg-[#F3F6FC] border border-[#DCE4F2] px-2.5 py-1 text-[11px] font-semibold text-[#172E6E]"
-                            >
-                              {sub.flag} {sub.name}
-                            </span>
-                          ))
-                        ) : (
-                          <>
-                            <span className="rounded-none bg-[#F3F6FC] border border-[#DCE4F2] px-2.5 py-1 text-[11px] font-semibold text-[#172E6E]">
-                              {c.tuitionRange.split('/')[0]?.trim()} (approx)
-                            </span>
-                            <span className="rounded-none bg-[#F3F6FC] border border-[#DCE4F2] px-2.5 py-1 text-[11px] font-semibold text-[#172E6E]">
-                              {c.comparisonRank}
-                            </span>
-                          </>
-                        )}
-                      </div>
                     </div>
 
                     <div className="mt-5 pt-4 border-t border-[#DCE4F2] flex items-center justify-between">

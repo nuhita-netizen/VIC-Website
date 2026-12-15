@@ -34,7 +34,7 @@ export default function Navbar() {
 
   return (
     <div className="sticky top-0 z-40">
-      {/* Top Thin White Announcement Strip (Signature Havenly Header Accent) */}
+      {/* Top Thin White Announcement Strip */}
       <div className="bg-[#FFFFFF] border-b border-[#DCE4F2] text-[#0D1B44]">
         <div className="container-shell flex items-center justify-center gap-2 py-2 text-[11px] sm:text-xs font-medium text-center">
           <span className="text-[#475569]">Free 1-on-1 Study Abroad Profile Evaluation</span>
@@ -48,14 +48,13 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Warm Espresso Navbar with Centered Logo */}
+      {/* Main Deep Royal Blue Navbar */}
       <header
         style={{
-          backgroundColor: scrolled ? 'rgba(11, 21, 54, 0.97)' : 'rgba(15, 31, 77, 0.94)'
+          backgroundColor: scrolled ? 'rgba(11, 21, 54, 0.97)' : 'rgba(15, 31, 77, 0.95)'
         }}
-        className={`border-b transition-all duration-300 backdrop-blur-lg ${
-          scrolled ? 'border-white/15 shadow-lg' : 'border-white/10'
-        }`}
+        className={`border-b transition-all duration-300 backdrop-blur-lg ${scrolled ? 'border-white/15 shadow-lg' : 'border-white/10'
+          }`}
       >
         <div className="container-shell flex h-[68px] items-center justify-between gap-4">
           {/* Left-Aligned Brand Logo & Wordmark */}
@@ -78,7 +77,7 @@ export default function Navbar() {
               <strong className="font-display text-[17px] sm:text-[18px] font-bold tracking-tight">
                 VIC Overseas
               </strong>
-              <small className="text-[8px] font-medium tracking-[0.16em] text-[#FCA5A5]/80 uppercase mt-0.5">
+              <small className="text-[8px] font-medium tracking-[0.16em] text-[#FCA5A5]/85 uppercase mt-0.5">
                 Vidya International
               </small>
             </span>
@@ -91,10 +90,9 @@ export default function Navbar() {
                 key={path}
                 to={path}
                 className={({ isActive }) =>
-                  `relative px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
-                    isActive
-                      ? 'text-[#FCA5A5] font-semibold'
-                      : 'text-white/80 hover:text-[#FCA5A5]'
+                  `relative px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${isActive
+                    ? 'text-[#FCA5A5] font-semibold'
+                    : 'text-white/85 hover:text-[#FCA5A5]'
                   }`
                 }
               >
@@ -131,7 +129,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with VIC Overseas on WhatsApp"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-[#FFFFFF] transition hover:bg-[#25D366] hover:border-[#25D366] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-[#25D366] hover:border-[#25D366] hover:text-white"
             >
               <FaWhatsapp size={16} />
             </a>
@@ -157,7 +155,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="overflow-hidden border-t border-white/10 bg-[#0D1B44] shadow-2xl lg:hidden"
+              className="overflow-hidden border-t border-white/10 bg-[#0B1536] shadow-2xl lg:hidden"
             >
               <div className="container-shell space-y-1 py-5">
                 {links.map(([label, path], idx) => (
@@ -171,10 +169,9 @@ export default function Navbar() {
                       to={path}
                       onClick={() => setOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center justify-between border-b border-white/10 px-2 py-3.5 text-sm font-medium transition ${
-                          isActive
-                            ? 'text-[#FCA5A5] font-semibold'
-                            : 'text-white/90 hover:text-[#FCA5A5]'
+                        `flex items-center justify-between border-b border-white/10 px-2 py-3.5 text-sm font-medium transition ${isActive
+                          ? 'text-[#FCA5A5] font-semibold'
+                          : 'text-white/90 hover:text-[#FCA5A5]'
                         }`
                       }
                     >

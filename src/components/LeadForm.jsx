@@ -3,6 +3,11 @@ import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 import { motion, useReducedMotion } from 'framer-motion'
 import { getWhatsAppUrl } from '../config/social'
+import {
+  sanitizeIndianPhoneInput,
+  validateIndianPhone,
+  validateAllowedEmail
+} from '../utils/validation'
 
 const initial = { name: '', phone: '', email: '', country: '', intake: '', testScore: '' }
 
@@ -14,7 +19,14 @@ export default function LeadForm() {
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('')
   const shouldReduceMotion = useReducedMotion()
 
-  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const update = (e) => {
+    const { name, value } = e.target
+    if (name === 'phone') {
+      setForm({ ...form, phone: sanitizeIndianPhoneInput(value) })
+      return
+    }
+    setForm({ ...form, [name]: value })
+  }
 
   const buildWhatsAppMessage = () =>
     `Hi VIC Overseas! I would like to book free counselling:\n` +
@@ -29,9 +41,14 @@ export default function LeadForm() {
     e.preventDefault()
     setError('')
 
-    const cleanPhone = form.phone.replace(/\D/g, '')
-    if (!/^[6-9]\d{9}$/.test(cleanPhone.slice(-10))) {
-      return setError('Please enter a valid 10-digit Indian mobile number.')
+    const phoneCheck = validateIndianPhone(form.phone)
+    if (!phoneCheck.valid) {
+      return setError(phoneCheck.error)
+    }
+
+    const emailCheck = validateAllowedEmail(form.email)
+    if (!emailCheck.valid) {
+      return setError(emailCheck.error)
     }
 
     const waLink = getWhatsAppUrl(buildWhatsAppMessage())
@@ -119,25 +136,32 @@ export default function LeadForm() {
               className="form-input"
             />
           </Field>
-          <Field label="Phone number">
-            <input
-              required
-              name="phone"
-              value={form.phone}
-              onChange={update}
-              placeholder="+91 98765 43210"
-              className="form-input"
-              inputMode="tel"
-            />
+          <Field label="Phone number (10-digit Indian)">
+            <div className="flex">
+              <span className="inline-flex items-center px-3 bg-[#E8EEF9] border border-r-0 border-[#CBD7EC] text-xs font-extrabold text-[#0D1B44]">
+                +91
+              </span>
+              <input
+                required
+                name="phone"
+                maxLength={10}
+                pattern="[6-9][0-9]{9}"
+                value={form.phone}
+                onChange={update}
+                placeholder="9876543210"
+                className="form-input !mt-0"
+                inputMode="numeric"
+              />
+            </div>
           </Field>
-          <Field label="Email address">
+          <Field label="Email (@gmail.com or @yahoo.com)">
             <input
               required
               type="email"
               name="email"
               value={form.email}
               onChange={update}
-              placeholder="you@example.com"
+              placeholder="yourname@gmail.com"
               className="form-input"
             />
           </Field>

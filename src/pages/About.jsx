@@ -74,7 +74,7 @@ export default function About() {
       {/* Warm Espresso-to-Golden-Amber Hero */}
       <section className="hero-haven editorial-grid-bg relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-18">
         <div
-          className="pointer-events-none absolute -top-20 right-[8%] h-[420px] w-[420px] rounded-full bg-[#C82828]/25 blur-3xl"
+          className="pointer-events-none absolute -top-20 right-[8%] h-[420px] w-[420px] rounded-full bg-[#2563EB]/25 blur-3xl"
           aria-hidden="true"
         />
         <div className="container-shell relative z-10">

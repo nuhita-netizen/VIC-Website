@@ -14,10 +14,18 @@ export default function CountryModal({ country, isOpen, onClose }) {
     }
     if (isOpen) {
       document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
+      if (window.__lenis) {
+        window.__lenis.stop()
+      }
       window.addEventListener('keydown', handleKeyDown)
     }
     return () => {
-      document.body.style.overflow = 'unset'
+      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
+      if (window.__lenis) {
+        window.__lenis.start()
+      }
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen, onClose])
@@ -29,7 +37,10 @@ export default function CountryModal({ country, isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+          data-lenis-prevent
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -87,7 +98,7 @@ export default function CountryModal({ country, isOpen, onClose }) {
             </div>
 
             {/* Scrollable Body */}
-            <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+            <div className="p-6 sm:p-8 overflow-y-auto overscroll-contain space-y-6" data-lenis-prevent>
               {/* Quick Metrics Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="rounded-none bg-[#F3F6FC] p-4 border border-[#DCE4F2] flex flex-col justify-between">

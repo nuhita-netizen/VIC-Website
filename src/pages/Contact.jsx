@@ -17,6 +17,11 @@ import SEO from '../components/SEO'
 import { social, whatsappUrl, getWhatsAppUrl } from '../config/social'
 import { officeContact } from '../data/contact'
 import { destinations } from '../data/destinations'
+import {
+  sanitizeIndianPhoneInput,
+  validateIndianPhone,
+  validateAllowedEmail
+} from '../utils/validation'
 
 const miniFaqs = [
   {
@@ -88,9 +93,14 @@ export default function Contact() {
       return setError('Please enter your full name.')
     }
 
-    const cleanPhone = form.phone.replace(/\D/g, '')
-    if (!/^[6-9]\d{9}$/.test(cleanPhone.slice(-10))) {
-      return setError('Please enter a valid 10-digit Indian mobile number.')
+    const phoneCheck = validateIndianPhone(form.phone)
+    if (!phoneCheck.valid) {
+      return setError(phoneCheck.error)
+    }
+
+    const emailCheck = validateAllowedEmail(form.email)
+    if (!emailCheck.valid) {
+      return setError(emailCheck.error)
     }
 
     const waLink = getWhatsAppUrl(buildWhatsAppMessage())
@@ -153,7 +163,7 @@ export default function Contact() {
       {/* Warm Espresso-to-Golden-Amber Hero */}
       <section className="hero-haven editorial-grid-bg relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-18">
         <div
-          className="pointer-events-none absolute -top-20 right-[8%] h-[420px] w-[420px] rounded-full bg-[#C82828]/25 blur-3xl"
+          className="pointer-events-none absolute -top-20 right-[8%] h-[420px] w-[420px] rounded-full bg-[#2563EB]/25 blur-3xl"
           aria-hidden="true"
         />
         <div className="container-shell relative z-10">
@@ -262,27 +272,40 @@ export default function Contact() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Mobile Number (India) *
+                        Mobile Number (10-digit Indian) *
                       </label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        required
-                        placeholder="10-digit number"
-                        value={form.phone}
-                        onChange={update}
-                        className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
-                      />
+                      <div className="flex">
+                        <span className="inline-flex items-center px-3 bg-[#E8EEF9] border border-r-0 border-[#CBD7EC] text-xs font-extrabold text-[#0D1B44]">
+                          +91
+                        </span>
+                        <input
+                          type="tel"
+                          name="phone"
+                          required
+                          maxLength={10}
+                          inputMode="numeric"
+                          pattern="[6-9][0-9]{9}"
+                          placeholder="9876543210"
+                          value={form.phone}
+                          onChange={(e) =>
+                            setForm((prev) => ({
+                              ...prev,
+                              phone: sanitizeIndianPhoneInput(e.target.value)
+                            }))
+                          }
+                          className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
+                        />
+                      </div>
                     </div>
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                        Email Address *
+                        Email (@gmail.com or @yahoo.com) *
                       </label>
                       <input
                         type="email"
                         name="email"
                         required
-                        placeholder="you@example.com"
+                        placeholder="yourname@gmail.com"
                         value={form.email}
                         onChange={update}
                         className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"

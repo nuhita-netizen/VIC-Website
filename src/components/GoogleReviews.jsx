@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Star, ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
+import { Star, ChevronLeft, ChevronRight, ChevronDown, RefreshCw } from 'lucide-react'
 import { FcGoogle } from 'react-icons/fc'
 import { FaGoogle } from 'react-icons/fa'
 import {
   googleReviewsUrl,
-  rating,
-  totalReviews,
-  reviews,
+  rating as fallbackRating,
+  totalReviews as fallbackTotalReviews,
+  reviews as fallbackReviews,
   reviewsAsOf
 } from '../config/reviews'
 
@@ -26,8 +26,60 @@ export default function GoogleReviews({ compact = false }) {
   const [mobileIndex, setMobileIndex] = useState(0)
   const [expandedCompact, setExpandedCompact] = useState(false)
 
+  // Dynamic review state — automatically syncs with /api/google-reviews
+  const [reviews, setReviews] = useState(fallbackReviews)
+  const [rating, setRating] = useState(fallbackRating)
+  const [totalReviews, setTotalReviews] = useState(fallbackTotalReviews)
+  const [isLive, setIsLive] = useState(false)
+  const [refreshing, setRefreshing] = useState(false)
+
+  const fetchLiveReviews = useCallback(async (manual = false) => {
+    if (manual) setRefreshing(true)
+    try {
+      const res = await fetch('/api/google-reviews', {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store'
+      })
+      if (!res.ok) return
+      const data = await res.json().catch(() => null)
+      if (data?.ok && data?.live && Array.isArray(data.reviews) && data.reviews.length > 0) {
+        setReviews(data.reviews)
+        if (typeof data.rating === 'number') setRating(data.rating)
+        if (typeof data.totalReviews === 'number') setTotalReviews(data.totalReviews)
+        setIsLive(true)
+      }
+    } catch {
+      // Gracefully keep fallback reviews if offline or API key not set yet
+    } finally {
+      if (manual) setRefreshing(false)
+    }
+  }, [])
+
+  // Fetch on mount AND auto-refresh whenever the visitor returns to this tab (e.g., right after posting a Google review)
+  useEffect(() => {
+    fetchLiveReviews(false)
+
+    const handleFocus = () => fetchLiveReviews(false)
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchLiveReviews(false)
+      }
+    }
+
+    window.addEventListener('focus', handleFocus)
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    // Periodic background sync every 2 minutes
+    const interval = setInterval(() => fetchLiveReviews(false), 120000)
+
+    return () => {
+      window.removeEventListener('focus', handleFocus)
+      document.removeEventListener('visibilitychange', handleVisibility)
+      clearInterval(interval)
+    }
+  }, [fetchLiveReviews])
+
   // Compact Mode: for Contact page and above footer CTA band
-  // Allows reading all reviews directly in place without navigating away
   if (compact) {
     return (
       <div className="rect-card border-t-2 border-t-[#C82828] p-6 shadow-xs">
@@ -47,6 +99,11 @@ export default function GoogleReviews({ compact = false }) {
               </div>
               <p className="text-xs font-semibold text-slate-500">
                 Based on {totalReviews} Google reviews
+                {isLive && (
+                  <span className="ml-2 inline-flex items-center gap-1 text-emerald-600 font-bold">
+                    • Live
+                  </span>
+                )}
               </p>
             </div>
           </div>
@@ -65,7 +122,6 @@ export default function GoogleReviews({ compact = false }) {
           </button>
         </div>
 
-        {/* Displayed reviews in place without leaving the page */}
         <AnimatePresence>
           {expandedCompact && (
             <motion.div
@@ -75,7 +131,7 @@ export default function GoogleReviews({ compact = false }) {
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="mt-6 overflow-hidden border-t border-slate-100 pt-6"
             >
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="auto-grid">
                 {reviews.map((rev) => (
                   <ReviewCard key={rev.id} rev={rev} shouldReduceMotion={shouldReduceMotion} />
                 ))}
@@ -87,7 +143,7 @@ export default function GoogleReviews({ compact = false }) {
     )
   }
 
-  // Full Section Mode: renders all reviews directly on the page
+  // Full Section Mode: renders all reviews directly on the page with auto-layout
   return (
     <section id="google-reviews" className="section-pad bg-white relative overflow-hidden scroll-mt-20">
       <div className="container-shell">
@@ -113,11 +169,27 @@ export default function GoogleReviews({ compact = false }) {
               <span className="text-sm font-semibold text-slate-500">
                 • Based on {totalReviews} Google reviews
               </span>
+              {isLive && (
+                <span className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Live Google Sync
+                </span>
+              )}
             </div>
           </div>
 
-          {/* Action Button: Optional review submission */}
+          {/* Action Buttons: Write a review + Sync Now */}
           <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => fetchLiveReviews(true)}
+              disabled={refreshing}
+              aria-label="Refresh latest Google reviews"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 cursor-pointer disabled:opacity-60"
+            >
+              <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
+              <span>{refreshing ? 'Syncing...' : 'Refresh'}</span>
+            </button>
             <a
               href={googleReviewsUrl}
               target="_blank"
@@ -131,24 +203,23 @@ export default function GoogleReviews({ compact = false }) {
           </div>
         </div>
 
-        {/* Desktop & Tablet Grid View: All reviews displayed directly */}
-        <div className="mt-12 hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Desktop & Tablet Auto-Layout Grid View */}
+        <div className="mt-12 hidden sm:grid auto-grid">
           {reviews.map((rev) => (
             <ReviewCard key={rev.id} rev={rev} shouldReduceMotion={shouldReduceMotion} />
           ))}
         </div>
 
-        {/* Mobile Swipeable Carousel View: Displayed directly with touch controls */}
+        {/* Mobile Swipeable Carousel View */}
         <div className="mt-8 sm:hidden">
           <AnimatePresence mode="wait">
             <ReviewCard
               key={reviews[mobileIndex]?.id || mobileIndex}
-              rev={reviews[mobileIndex]}
+              rev={reviews[mobileIndex] || reviews[0]}
               shouldReduceMotion={shouldReduceMotion}
             />
           </AnimatePresence>
 
-          {/* Mobile Carousel Navigation */}
           <div className="mt-5 flex items-center justify-between">
             <button
               onClick={() =>
@@ -185,9 +256,10 @@ export default function GoogleReviews({ compact = false }) {
           </div>
         </div>
 
-        {/* Small Footnote with Configurable Date */}
         <p className="mt-10 text-center text-xs leading-5 text-slate-400">
-          Reviews shown from Google. Ratings and review counts are as of {reviewsAsOf} and may have changed.
+          {isLive
+            ? 'Synced live with Google Maps reviews. Newly posted reviews appear automatically.'
+            : `Reviews shown from Google. Ratings and review counts are as of ${reviewsAsOf} and auto-sync when Google Places API is connected.`}
         </p>
       </div>
     </section>
@@ -196,6 +268,7 @@ export default function GoogleReviews({ compact = false }) {
 
 function ReviewCard({ rev, shouldReduceMotion }) {
   const [expanded, setExpanded] = useState(false)
+  if (!rev) return null
 
   return (
     <motion.div
@@ -205,10 +278,9 @@ function ReviewCard({ rev, shouldReduceMotion }) {
       viewport={{ once: true, amount: 0.15 }}
       whileHover={shouldReduceMotion ? {} : { y: -6 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="rect-card rect-card-accent p-6 shadow-xs hover:bg-[#F3F6FC] hover:shadow-card transition-all flex flex-col justify-between"
+      className="bg-[#F8FAFC] border-t-2 border-t-[#172E6E] hover:border-t-[#C82828] p-6 shadow-xs hover:bg-[#F3F6FC] hover:shadow-card transition-all flex flex-col justify-between"
     >
       <div>
-        {/* Reviewer Header: Initials Avatar + Name & Label */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
@@ -223,19 +295,22 @@ function ReviewCard({ rev, shouldReduceMotion }) {
               </h3>
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
                 <FcGoogle size={13} /> Google review
+                {rev.relativeTime ? ` • ${rev.relativeTime}` : ''}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Star Rating Row */}
         <div className="mt-3.5 flex gap-1 text-amber-400" aria-label={`Rating: ${rev.rating} out of 5 stars`}>
           {[1, 2, 3, 4, 5].map((s) => (
-            <Star key={s} size={15} className="fill-amber-400 text-amber-400" />
+            <Star
+              key={s}
+              size={15}
+              className={s <= (rev.rating || 5) ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}
+            />
           ))}
         </div>
 
-        {/* Review Text Displayed In-Place */}
         <div className="mt-3.5">
           <p
             className={`text-sm leading-7 text-slate-600 transition-all ${
@@ -245,7 +320,6 @@ function ReviewCard({ rev, shouldReduceMotion }) {
             “{rev.text}”
           </p>
 
-          {/* Toggle directly on page — does NOT open external web page */}
           {(rev.text && rev.text.length > 220) || rev.truncated ? (
             <button
               onClick={() => setExpanded(!expanded)}

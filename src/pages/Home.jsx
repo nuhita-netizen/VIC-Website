@@ -1,5 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 import {
   ArrowRight,
   ArrowUpRight,
@@ -85,12 +89,66 @@ const heroPillars = [
 ]
 
 const arcAngles = [
-  { rotate: '-20deg', translateY: '48px' },
-  { rotate: '-10deg', translateY: '12px' },
-  { rotate: '0deg', translateY: '0px' },
-  { rotate: '10deg', translateY: '12px' },
-  { rotate: '20deg', translateY: '48px' }
+  { rotate: -20, translateY: 48 },
+  { rotate: -10, translateY: 12 },
+  { rotate: 0, translateY: 0 },
+  { rotate: 10, translateY: 12 },
+  { rotate: 20, translateY: 48 }
 ]
+
+function ServiceFigure({ index }) {
+  // Custom clean editorial vector figures replacing boxed grid icons
+  switch (index) {
+    case 0:
+      return (
+        <svg viewBox="0 0 120 84" className="w-24 h-16 shrink-0" fill="none" aria-hidden="true">
+          <circle cx="44" cy="42" r="28" fill="#E8EEF9" />
+          <circle cx="44" cy="42" r="19" stroke="#172E6E" strokeWidth="2.2" />
+          <polygon points="44,27 50,42 44,57 38,42" fill="#C82828" />
+          <circle cx="44" cy="42" r="3.5" fill="#FFFFFF" />
+          <path d="M78 24H106M78 38H100M78 52H94" stroke="#1D3A8A" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      )
+    case 1:
+      return (
+        <svg viewBox="0 0 120 84" className="w-24 h-16 shrink-0" fill="none" aria-hidden="true">
+          <path d="M18 34L60 16L102 34L60 52L18 34Z" fill="#172E6E" />
+          <path d="M32 42V60C32 60 44 68 60 68C76 68 88 60 88 60V42" stroke="#172E6E" strokeWidth="2.5" fill="#E8EEF9" />
+          <path d="M96 37V58" stroke="#C82828" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="96" cy="61" r="4" fill="#C82828" />
+        </svg>
+      )
+    case 2:
+      return (
+        <svg viewBox="0 0 120 84" className="w-24 h-16 shrink-0" fill="none" aria-hidden="true">
+          <rect x="26" y="12" width="54" height="62" fill="#E8EEF9" stroke="#172E6E" strokeWidth="2.2" />
+          <path d="M38 28H68M38 40H68M38 52H56" stroke="#172E6E" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="84" cy="58" r="16" fill="#C82828" />
+          <path d="M77 58L82 63L92 52" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 3:
+      return (
+        <svg viewBox="0 0 120 84" className="w-24 h-16 shrink-0" fill="none" aria-hidden="true">
+          <rect x="20" y="50" width="16" height="22" fill="#CBD7EC" />
+          <rect x="44" y="38" width="16" height="34" fill="#1D3A8A" />
+          <rect x="68" y="24" width="16" height="48" fill="#172E6E" />
+          <rect x="92" y="14" width="14" height="58" fill="#C82828" />
+          <path d="M16 73H110" stroke="#0D1B44" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      )
+    default:
+      return (
+        <svg viewBox="0 0 120 84" className="w-24 h-16 shrink-0" fill="none" aria-hidden="true">
+          <rect x="24" y="14" width="52" height="58" fill="#172E6E" />
+          <circle cx="50" cy="40" r="14" stroke="#FCA5A5" strokeWidth="2.2" />
+          <path d="M36 40H64M50 26C54 31 54 49 50 54M50 26C46 31 46 49 50 54" stroke="#FCA5A5" strokeWidth="1.6" />
+          <circle cx="84" cy="56" r="16" fill="#C82828" />
+          <path d="M77 56L82 61L92 50" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+  }
+}
 
 export default function Home() {
   const shouldReduceMotion = useReducedMotion()
@@ -100,6 +158,13 @@ export default function Home() {
   const [arcOffset, setArcOffset] = useState(0)
   const [arcPaused, setArcPaused] = useState(false)
   const heroVideoRef = useRef(null)
+  const arcSectionRef = useRef(null)
+  const dialSvgRef = useRef(null)
+  const arcCardsRef = useRef([])
+  const timelineWrapRef = useRef(null)
+  const timelineFillRef = useRef(null)
+  const timelineItemsRef = useRef([])
+  const timelineNodesRef = useRef([])
 
   useEffect(() => {
     if (heroVideoRef.current) {
@@ -116,14 +181,181 @@ export default function Home() {
     }
   }, [])
 
+  // GSAP continuous rotation + scroll-triggered entrance for the half-circle dial
+  useEffect(() => {
+    if (shouldReduceMotion || !dialSvgRef.current) return
+    const ctx = gsap.context(() => {
+      gsap.to(dialSvgRef.current, {
+        rotation: 360,
+        duration: 42,
+        repeat: -1,
+        ease: 'none',
+        transformOrigin: '50% 50%'
+      })
+      if (arcSectionRef.current) {
+        gsap.fromTo(
+          dialSvgRef.current,
+          { scale: 0.86, opacity: 0.35 },
+          {
+            scale: 1,
+            opacity: 0.95,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: arcSectionRef.current,
+              start: 'top 82%',
+              once: true
+            }
+          }
+        )
+      }
+    }, arcSectionRef)
+    return () => ctx.revert()
+  }, [shouldReduceMotion])
+
+  // GSAP half-circle orbital animation for the 5 destination cards
+  useEffect(() => {
+    const cards = arcCardsRef.current.filter(Boolean)
+    if (!cards.length) return
+    const ctx = gsap.context(() => {
+      cards.forEach((card, idx) => {
+        const tilt = arcAngles[idx]
+        const isCenter = idx === 2
+        if (shouldReduceMotion) {
+          gsap.set(card, {
+            opacity: 1,
+            scale: isCenter ? 1.06 : 1,
+            rotation: tilt.rotate,
+            y: tilt.translateY,
+            x: 0
+          })
+        } else {
+          gsap.fromTo(
+            card,
+            {
+              opacity: 0.25,
+              scale: 0.84,
+              x: 42,
+              rotation: tilt.rotate + 12,
+              y: tilt.translateY + 26
+            },
+            {
+              opacity: 1,
+              scale: isCenter ? 1.08 : 0.98,
+              x: 0,
+              rotation: tilt.rotate,
+              y: tilt.translateY,
+              duration: 0.78,
+              delay: idx * 0.055,
+              ease: 'power3.out',
+              overwrite: 'auto'
+            }
+          )
+        }
+      })
+    }, arcSectionRef)
+    return () => ctx.revert()
+  }, [arcOffset, shouldReduceMotion])
+
+  // GSAP ScrollTrigger progressive timeline — spine grows & milestones add step-by-step on scroll
+  useEffect(() => {
+    if (shouldReduceMotion || !timelineWrapRef.current) return
+    const ctx = gsap.context(() => {
+      if (timelineFillRef.current) {
+        gsap.fromTo(
+          timelineFillRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: timelineWrapRef.current,
+              start: 'top 72%',
+              end: 'bottom 78%',
+              scrub: 0.5
+            }
+          }
+        )
+      }
+
+      timelineItemsRef.current.forEach((item, idx) => {
+        if (!item) return
+        const isLeft = idx % 2 === 0
+        const node = timelineNodesRef.current[idx]
+
+        gsap.fromTo(
+          item,
+          {
+            opacity: 0,
+            x: isLeft ? -44 : 44,
+            y: 24,
+            scale: 0.95
+          },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        )
+
+        if (node) {
+          gsap.fromTo(
+            node,
+            {
+              scale: 0.45,
+              opacity: 0.2,
+              backgroundColor: '#94A3B8'
+            },
+            {
+              scale: 1,
+              opacity: 1,
+              backgroundColor: idx === homeHowItWorks.length - 1 ? '#C82828' : '#172E6E',
+              duration: 0.5,
+              ease: 'back.out(1.9)',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+              }
+            }
+          )
+        }
+      })
+    }, timelineWrapRef)
+    return () => ctx.revert()
+  }, [shouldReduceMotion])
+
   // Auto-rotate destination cards smoothly along the semicircle
   useEffect(() => {
     if (shouldReduceMotion || arcPaused) return
     const timer = setInterval(() => {
       setArcOffset((prev) => (prev + 1) % destinations.length)
-    }, 2800)
+    }, 3200)
     return () => clearInterval(timer)
   }, [shouldReduceMotion, arcPaused])
+
+  const handleArcCardHover = (idx, entering) => {
+    const card = arcCardsRef.current[idx]
+    if (!card || shouldReduceMotion) return
+    const tilt = arcAngles[idx]
+    const isCenter = idx === 2
+    gsap.to(card, {
+      scale: entering ? 1.1 : isCenter ? 1.06 : 1,
+      y: entering ? tilt.translateY - 12 : tilt.translateY,
+      rotation: entering ? 0 : tilt.rotate,
+      duration: 0.32,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    })
+  }
 
   const toggleHeroAudio = () => {
     if (heroVideoRef.current) {
@@ -174,10 +406,10 @@ export default function Home() {
         description="Best Guidance for Bright Future. Trusted study abroad consultancy guiding admissions, test prep, and student visas for USA, UK, Canada, Australia, Europe, Dubai, and Singapore."
       />
 
-      {/* 1. HERO SECTION — Warm Espresso-to-Golden-Amber Editorial Canvas */}
+      {/* 1. HERO SECTION */}
       <section className="hero-haven editorial-grid-bg relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20">
         <div
-          className="pointer-events-none absolute -top-24 right-[10%] h-[520px] w-[520px] rounded-full bg-[#C82828]/25 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-[10%] h-[520px] w-[520px] rounded-full bg-[#2563EB]/25 blur-3xl"
           aria-hidden="true"
         />
         {/* Decorative architectural corner lines */}
@@ -308,24 +540,9 @@ export default function Home() {
                   )}
                 </button>
 
-                {/* Signature Frosted Quick-Select Glass Card Overlaid on Bottom */}
+                {/* Clean Editorial Caption Overlaid on Bottom (country tags removed) */}
                 <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 glass-card-warm p-3.5">
-                  <p className="text-[11px] font-semibold text-[#FFFFFF] mb-2">
-                    Where would you like to study?
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {topSixCountries.map((country) => (
-                      <button
-                        key={country.slug}
-                        type="button"
-                        onClick={() => handleOpenCountry(country)}
-                        className="rounded-none border border-white/25 bg-white/10 hover:bg-[#FFFFFF] hover:text-[#0D1B44] px-2.5 py-1 text-[10px] font-semibold text-[#FFFFFF] transition cursor-pointer"
-                      >
-                        + {country.code}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="mt-2.5 rounded-none border border-white/15 bg-black/25 px-2.5 py-1.5 text-[10px] text-[#DBEAFE]/90">
+                  <p className="text-[11px] font-semibold text-[#FFFFFF]">
                     “Every global journey starts with one clear conversation.”
                   </p>
                 </div>
@@ -337,32 +554,28 @@ export default function Home() {
 
       {/* 2. MOVING SEMICIRCLE SHOWCASE — Top Countries for Indian Students */}
       <section
+        ref={arcSectionRef}
         className="relative overflow-hidden bg-[#FFFFFF] pt-14 pb-16 sm:pt-20 sm:pb-20"
         onMouseEnter={() => setArcPaused(true)}
         onMouseLeave={() => setArcPaused(false)}
       >
         <div className="container-shell">
           <div className="relative mx-auto max-w-4xl">
-            {/* 5 Moving Destination Cards Gliding Along the Semicircle */}
+            {/* 5 GSAP-Animated Destination Cards Gliding Along the Semicircle */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 items-end justify-items-center pb-6 sm:pb-2 relative z-10">
               {arcCountries.map((country, idx) => {
-                const tilt = arcAngles[idx]
                 const isCenter = idx === 2
                 return (
-                  <motion.button
-                    key={country.slug}
-                    layout={!shouldReduceMotion}
+                  <button
+                    key={`${country.slug}-${idx}`}
+                    ref={(el) => {
+                      arcCardsRef.current[idx] = el
+                    }}
                     type="button"
                     onClick={() => handleOpenCountry(country)}
-                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
-                    animate={{
-                      opacity: 1,
-                      scale: isCenter ? 1.04 : 1,
-                      rotate: parseFloat(tilt.rotate),
-                      y: parseFloat(tilt.translateY)
-                    }}
-                    transition={{ type: 'spring', stiffness: 170, damping: 22 }}
-                    className={`group relative w-full max-w-[158px] aspect-[4/4.3] overflow-hidden rounded-none border-2 bg-[#0D1B44] shadow-soft transition-shadow duration-300 hover:z-20 hover:shadow-xl cursor-pointer ${
+                    onMouseEnter={() => handleArcCardHover(idx, true)}
+                    onMouseLeave={() => handleArcCardHover(idx, false)}
+                    className={`group relative w-full max-w-[158px] aspect-[4/4.3] overflow-hidden rounded-none border-2 bg-[#0D1B44] shadow-soft transition-shadow duration-300 hover:z-20 hover:shadow-xl cursor-pointer will-change-transform ${
                       isCenter ? 'border-[#C82828] shadow-lg' : 'border-white'
                     } ${
                       idx === 4 ? 'col-span-2 sm:col-span-1 max-w-[180px] sm:max-w-[158px]' : ''
@@ -380,22 +593,21 @@ export default function Home() {
                         {country.name}
                       </span>
                     </div>
-                  </motion.button>
+                  </button>
                 )
               })}
             </div>
 
-            {/* Continuously Rotating Radial SVG Tick-Mark Semicircle + Centered Heading */}
+            {/* Continuously Rotating GSAP Radial SVG Tick-Mark Semicircle + BIG Centered Heading */}
             <div className="relative mx-auto max-w-3xl pt-12 sm:pt-20 pb-4 text-center overflow-hidden">
               <div
                 className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[112%] max-w-[960px] h-[360px] sm:h-[420px] overflow-hidden"
                 aria-hidden="true"
               >
-                <motion.svg
+                <svg
+                  ref={dialSvgRef}
                   viewBox="0 0 1000 1000"
-                  className="w-full h-auto opacity-90"
-                  animate={shouldReduceMotion ? {} : { rotate: 360 }}
-                  transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+                  className="w-full h-auto opacity-90 will-change-transform"
                 >
                   {tickMarks.map((t, i) => (
                     <line
@@ -409,16 +621,16 @@ export default function Home() {
                       strokeLinecap="round"
                     />
                   ))}
-                </motion.svg>
+                </svg>
               </div>
 
-              <div className="relative z-10 mx-auto max-w-xl px-4">
+              <div className="relative z-10 mx-auto max-w-2xl px-4">
                 <div className="eyebrow-pill">
                   <Globe2 size={12} className="text-[#B91C1C]" />
                   <span>Popular Destinations</span>
                 </div>
 
-                <h2 className="mt-5 font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.035em] text-[#0F172A] leading-[1.12]">
+                <h2 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.038em] text-[#0F172A] leading-[1.06]">
                   Top Countries for Indian Students
                 </h2>
 
@@ -458,118 +670,154 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. WARM CREAM SECTION — HOW VIC WORKS */}
-      <section className="section-pad bg-[#F3F6FC] editorial-dot-bg border-y border-[#DCE4F2]">
+      {/* 3. HOW IT WORKS — INTERACTIVE TIMELINE */}
+      <section className="section-pad bg-[#F3F6FC] border-y border-[#DCE4F2]">
         <div className="container-shell">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-xl">
+            <div className="max-w-2xl">
               <div className="eyebrow-pill !bg-white">
                 <Compass size={12} className="text-[#B91C1C]" />
-                <span>How VIC Works</span>
+                <span>How It Works</span>
               </div>
               <h2 className="section-title">
-                Your journey to studying abroad starts here
+                Your Study Abroad Timeline
               </h2>
             </div>
             <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#475569]">
-              A calm, step-by-step roadmap engineered to turn your international degree goal into confirmed admission and visa approval.
+              A clear, step-by-step milestone roadmap engineered to turn your international degree goal into confirmed admission and visa approval.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {homeHowItWorks.map((st, i) => (
-              <motion.div
-                key={st.step}
-                initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: i * 0.06 }}
-                className={`rect-card rect-card-accent p-6 shadow-xs transition hover:-translate-y-1 hover:shadow-card flex flex-col justify-between ${
-                  i === homeHowItWorks.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-[#E8EEF9] border border-[#CBD7EC] font-display text-xs font-extrabold text-[#172E6E]">
+          {/* Scroll-Adding Vertical Alternating Timeline (GSAP ScrollTrigger) */}
+          <div ref={timelineWrapRef} className="relative mt-14 mx-auto max-w-4xl">
+            {/* Subtle background track spine */}
+            <div
+              className="pointer-events-none absolute top-2 bottom-2 left-6 md:left-1/2 md:-translate-x-1/2 w-[3px] bg-[#DCE4F2]"
+              aria-hidden="true"
+            />
+            {/* Dynamic scroll-scrubbed progress spine that grows as you scroll */}
+            <div
+              ref={timelineFillRef}
+              className="pointer-events-none absolute top-2 bottom-2 left-6 md:left-1/2 md:-translate-x-1/2 w-[3px] origin-top bg-gradient-to-b from-[#172E6E] via-[#1D3A8A] to-[#C82828] will-change-transform"
+              aria-hidden="true"
+            />
+
+            <div className="space-y-8 md:space-y-12">
+              {homeHowItWorks.map((st, i) => {
+                const isLeft = i % 2 === 0
+                return (
+                  <div
+                    key={st.step}
+                    className={`relative flex flex-col md:flex-row items-start md:items-center ${
+                      isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
+                    }`}
+                  >
+                    {/* Milestone Content Panel — adds dynamically as you scroll */}
+                    <div
+                      ref={(el) => {
+                        timelineItemsRef.current[i] = el
+                      }}
+                      className={`w-full md:w-[calc(50%-2.5rem)] pl-16 md:pl-0 will-change-transform ${
+                        isLeft ? 'md:pr-4 md:text-right' : 'md:pl-4 md:text-left'
+                      }`}
+                    >
+                      <div className="bg-white border-l-4 border-l-[#C82828] md:border-l-0 md:border-t-2 md:border-t-[#172E6E] p-6 sm:p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-card">
+                        <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C82828]">
+                          Step {st.step}
+                        </span>
+                        <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                          {st.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                          {st.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Center Milestone Node — pops in as scroll line reaches it */}
+                    <div
+                      ref={(el) => {
+                        timelineNodesRef.current[i] = el
+                      }}
+                      className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-5 md:top-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#172E6E] text-white font-display text-sm font-extrabold border-4 border-[#F3F6FC] shadow-md z-10 will-change-transform"
+                      aria-hidden="true"
+                    >
                       {st.step}
-                    </span>
-                    <span className="h-[1px] w-8 bg-[#CBD7EC]" />
+                    </div>
+
+                    {/* Opposite spacer for desktop alternating layout */}
+                    <div className="hidden md:block md:w-[calc(50%-2.5rem)]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-[#0F172A]">{st.title}</h3>
-                  <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#475569]">
-                    {st.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. SERVICES OVERVIEW */}
+      {/* 4. SERVICES OVERVIEW — BIG HEADING + EDITORIAL FIGURES + AUTO-LAYOUT */}
       <section className="section-pad bg-[#FFFFFF]">
         <div className="container-shell">
-          <div className="text-center max-w-2xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto">
             <div className="eyebrow-pill">
               <GraduationCap size={12} className="text-[#B91C1C]" />
-              <span>Our Expertise</span>
+              <span>Our Services</span>
             </div>
             <h2 className="section-title">Comprehensive Study Abroad Services</h2>
             <div className="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
-              <span className="h-[1px] w-10 bg-[#CBD7EC]" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#C82828]" />
-              <span className="h-[1px] w-10 bg-[#CBD7EC]" />
+              <span className="h-[1px] w-12 bg-[#CBD7EC]" />
+              <span className="h-2 w-2 rotate-45 bg-[#C82828]" />
+              <span className="h-[1px] w-12 bg-[#CBD7EC]" />
             </div>
-            <p className="mt-3 text-[#475569] text-sm sm:text-base leading-relaxed">
+            <p className="mt-4 text-[#475569] text-base sm:text-lg leading-relaxed">
               End-to-end guidance designed to simplify every phase of your international education journey.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {topServices.map((svc, i) => {
-              const Icon = svc.icon
-              return (
-                <motion.article
-                  key={svc.title}
-                  initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: i * 0.05 }}
-                  className="group rect-card rect-card-accent flex flex-col justify-between p-7 transition-all duration-200 hover:bg-[#F3F6FC] hover:border-[#CBD7EC] hover:-translate-y-1 hover:shadow-card"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-none bg-[#F0F4FC] border border-[#DCE4F2] text-[#1D3A8A] group-hover:bg-[#172E6E] group-hover:text-[#FFFFFF] group-hover:border-[#172E6E] transition-colors duration-200">
-                        <Icon size={21} strokeWidth={1.8} />
-                      </div>
-                      <span className="font-display text-xs font-bold text-[#64748B]">0{i + 1}</span>
-                    </div>
-                    <h3 className="mt-5 text-lg font-bold text-[#0F172A]">{svc.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">{svc.desc}</p>
+          <div className="mt-12 auto-grid">
+            {topServices.map((svc, i) => (
+              <motion.article
+                key={svc.title}
+                initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.05 }}
+                className="group flex flex-col justify-between bg-[#F8FAFC] border-t-2 border-t-[#172E6E] hover:border-t-[#C82828] p-7 transition-all duration-200 hover:bg-[#F3F6FC] hover:-translate-y-1 hover:shadow-card"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <ServiceFigure index={i} />
+                    <span className="font-display text-sm font-extrabold text-[#172E6E]/40">0{i + 1}</span>
                   </div>
+                  <h3 className="mt-5 font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
+                    {svc.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{svc.desc}</p>
+                </div>
 
-                  <Link
-                    to={svc.anchor}
-                    className="mt-6 pt-4 border-t border-[#DCE4F2] inline-flex items-center justify-between text-sm font-bold text-[#1D3A8A] group-hover:text-[#B91C1C] transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <ArrowUpRight size={15} />
-                  </Link>
-                </motion.article>
-              )
-            })}
+                <Link
+                  to={svc.anchor}
+                  className="mt-6 pt-4 border-t border-[#DCE4F2] inline-flex items-center justify-between text-sm font-bold text-[#1D3A8A] group-hover:text-[#B91C1C] transition-colors"
+                >
+                  <span>Learn more</span>
+                  <ArrowUpRight size={15} />
+                </Link>
+              </motion.article>
+            ))}
 
-            {/* Warm Espresso Full Support Card */}
+            {/* Full Support Feature Card */}
             <motion.div
               initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: 0.28 }}
-              className="hero-haven editorial-grid-bg flex flex-col justify-between rounded-none border-t-2 border-t-[#FCA5A5] p-7 text-white shadow-soft"
+              className="hero-haven flex flex-col justify-between border-t-2 border-t-[#FCA5A5] p-7 text-white shadow-soft"
             >
               <div>
                 <span className="eyebrow-pill-dark">Full Support</span>
-                <h3 className="mt-4 text-xl font-bold text-white">Explore All Guidance Areas</h3>
+                <h3 className="mt-4 font-display text-2xl font-extrabold text-white leading-snug">
+                  Explore All Guidance Areas
+                </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#DBEAFE]/80">
                   Including scholarships, education loans, forex assistance, and pre-departure accommodation support.
                 </p>
@@ -613,10 +861,10 @@ export default function Home() {
       </section>
 
       {/* 7. FINAL CTA & COUNSELLING FORM */}
-      <section id="book-counselling" className="section-pad scroll-mt-24 bg-[#F3F6FC] editorial-dot-bg border-t border-[#DCE4F2]">
+      <section id="book-counselling" className="section-pad scroll-mt-24 bg-[#F3F6FC] border-t border-[#DCE4F2]">
         <div className="container-shell grid items-start gap-10 lg:grid-cols-[.88fr_1.12fr]">
-          {/* Left Column: Warm Espresso Rectangular Info Card */}
-          <div className="hero-haven editorial-grid-bg rounded-none border-t-2 border-t-[#FCA5A5] p-8 sm:p-10 text-white shadow-soft">
+          {/* Left Column: Royal Blue Info Card */}
+          <div className="hero-haven rounded-none border-t-2 border-t-[#FCA5A5] p-8 sm:p-10 text-white shadow-soft">
             <span className="eyebrow-pill-dark">Start Your Application</span>
             <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
               Ready to start? Talk to a counsellor today.

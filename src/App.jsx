@@ -5,6 +5,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
 import SmoothScrollProvider from './components/SmoothScroll'
+import WelcomePopup from './components/WelcomePopup'
 
 // 5 Top-Level Pages Only
 import Home from './pages/Home'
@@ -103,6 +104,7 @@ export default function App() {
         </main>
         <Footer />
         <WhatsAppButton />
+        <WelcomePopup />
       </div>
     </SmoothScrollProvider>
   )

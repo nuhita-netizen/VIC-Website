@@ -69,12 +69,12 @@ h1, h2, h3, h4 {
   padding-block: 68px;
 }
 
-/* Signature Deep Royal Blue + Crimson Glow Hero & Page Headers */
+/* Signature Pure Royal Blue Hero & Page Headers */
 .hero-haven {
   background-color: #0D1B44;
   background-image:
-    radial-gradient(ellipse 64% 70% at 78% 40%, rgba(200, 40, 40, 0.34) 0%, rgba(37, 72, 168, 0.35) 45%, rgba(11, 21, 54, 0) 76%),
-    radial-gradient(circle at 14% 20%, rgba(37, 99, 235, 0.32), transparent 52%),
+    radial-gradient(ellipse 64% 70% at 78% 40%, rgba(37, 99, 235, 0.38) 0%, rgba(29, 78, 216, 0.28) 45%, rgba(11, 21, 54, 0) 76%),
+    radial-gradient(circle at 14% 20%, rgba(59, 130, 246, 0.28), transparent 52%),
     linear-gradient(115deg, #091230 0%, #102259 48%, #1B398A 86%, #2447A6 100%);
   color: var(--white);
 }
@@ -82,7 +82,7 @@ h1, h2, h3, h4 {
 .page-header-haven {
   background-color: #0D1B44;
   background-image:
-    radial-gradient(ellipse 56% 80% at 84% 38%, rgba(200, 40, 40, 0.30) 0%, rgba(29, 58, 138, 0.28) 50%, rgba(11, 21, 54, 0) 78%),
+    radial-gradient(ellipse 56% 80% at 84% 38%, rgba(37, 99, 235, 0.34) 0%, rgba(29, 58, 138, 0.28) 50%, rgba(11, 21, 54, 0) 78%),
     linear-gradient(115deg, #091230 0%, #11245E 58%, #1E3E94 100%);
   color: var(--white);
 }
@@ -327,10 +327,23 @@ h1, h2, h3, h4 {
   margin-top: 14px;
   color: var(--ink);
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  font-size: clamp(30px, 4vw, 44px);
-  font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.035em;
+  font-size: clamp(36px, 5.2vw, 60px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+}
+
+/* Auto-layout responsive grid utility */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.auto-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
 }
 
 /* Frosted glass hero mini-cards — Crisp Rectangular Blue Glass */
@@ -341,10 +354,9 @@ h1, h2, h3, h4 {
   border-radius: 0;
 }
 
-/* Architectural editorial design elements */
+/* Subtle architectural grid for dark navy hero (matches reference hero) */
 .editorial-dot-bg {
-  background-image: radial-gradient(rgba(29, 58, 138, 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: none;
 }
 
 .editorial-grid-bg {

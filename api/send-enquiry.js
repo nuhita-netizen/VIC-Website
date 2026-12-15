@@ -144,6 +144,25 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: 'Name and phone number are required.' })
     }
 
+    // Strict server-side 10-digit Indian mobile number validation
+    const rawDigits = phone.replace(/\D/g, '')
+    const normalizedPhone =
+      rawDigits.length === 12 && rawDigits.startsWith('91') ? rawDigits.slice(2) : rawDigits
+    if (!/^[6-9]\d{9}$/.test(normalizedPhone)) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Please enter a valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).'
+      })
+    }
+
+    // Strict server-side email validation (@gmail.com or @yahoo.com only)
+    if (!email || !/^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com)$/i.test(email)) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Only email addresses ending with @gmail.com or @yahoo.com are accepted.'
+      })
+    }
+
     const transporter = nodemailer.createTransport({
       host: zohoHost,
       port: zohoPort,
