@@ -285,9 +285,9 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* RIGHT HALF: Clean White Panel — Compact Single-Frame Counselling Form */}
-        <div className="bg-[#FFFFFF] px-6 py-7 sm:px-10 lg:px-12 lg:py-8 flex items-center justify-center">
-          <div className="w-full max-w-xl border-t-4 border-t-[#C82828] bg-[#FFFFFF] p-5 sm:p-6 shadow-soft border border-[#DCE4F2]">
+        {/* RIGHT HALF: Clean White Panel — Direct Form (no extra inner box) */}
+        <div className="bg-[#FFFFFF] px-6 py-7 sm:px-10 lg:px-14 lg:py-8 flex items-center justify-center">
+          <div className="w-full max-w-xl">
             <div className="flex items-center justify-between gap-2">
               <span className="eyebrow-pill !py-1 !px-2.5 !text-[9px]">Direct Enquiry</span>
               <span className="text-[11px] font-semibold text-vic-purple">apply@vicoverseas.com</span>
