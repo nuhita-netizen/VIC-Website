@@ -87,6 +87,27 @@ h1, h2, h3, h4 {
   color: var(--white);
 }
 
+/* Official Logo Blink Animation */
+@keyframes vicLogoBlink {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.38));
+  }
+  50% {
+    opacity: 0.28;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.08));
+  }
+}
+
+.logo-blink {
+  animation: vicLogoBlink 1.8s ease-in-out infinite;
+}
+
+.logo-blink:hover {
+  animation-play-state: paused;
+  opacity: 1;
+}
+
 /* Emblem circular backing */
 .brand-mark-circle {
   width: 36px;

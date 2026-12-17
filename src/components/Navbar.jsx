@@ -56,31 +56,19 @@ export default function Navbar() {
         className={`border-b transition-all duration-300 backdrop-blur-lg ${scrolled ? 'border-white/15 shadow-lg' : 'border-white/10'
           }`}
       >
-        <div className="container-shell flex h-[68px] items-center justify-between gap-4">
-          {/* Left-Aligned Brand Logo & Wordmark */}
+        <div className="container-shell flex h-[76px] sm:h-[82px] items-center justify-between gap-4">
+          {/* Left-Aligned Official Transparent Brand Logo */}
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2.5 group"
+            className="flex shrink-0 items-center group"
             onClick={() => setOpen(false)}
-            aria-label="VIC Overseas Education, home"
+            aria-label="VIC Overseas Education - Vidya International Consultants, home"
           >
-            <span className="brand-mark-circle transition-transform duration-200 group-hover:scale-105">
-              <img
-                src="/images/vic-emblem-clean.png"
-                alt=""
-                width="34"
-                height="34"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="flex flex-col leading-none text-white">
-              <strong className="font-display text-[17px] sm:text-[18px] font-bold tracking-tight">
-                VIC Overseas
-              </strong>
-              <small className="text-[8px] font-medium tracking-[0.16em] text-[#FCA5A5]/85 uppercase mt-0.5">
-                Vidya International
-              </small>
-            </span>
+            <img
+              src="/images/vic-logo-official.png"
+              alt="VIC Overseas Education - Vidya International Consultants"
+              className="logo-blink h-12 sm:h-14 md:h-[60px] w-auto max-w-[240px] sm:max-w-[290px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            />
           </Link>
 
           {/* Center Navigation Links (Desktop) */}

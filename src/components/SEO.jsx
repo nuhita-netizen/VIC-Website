@@ -10,9 +10,9 @@ export default function SEO({ title, description }) {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/vic-emblem-512.png" />
+    <meta property="og:image" content="/images/vic-logo-official.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/images/vic-emblem-512.png" />
+    <meta name="twitter:image" content="/images/vic-logo-official.png" />
     <script type="application/ld+json">
       {JSON.stringify(officeContact.schema)}
     </script>

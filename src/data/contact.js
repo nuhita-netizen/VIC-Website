@@ -38,7 +38,7 @@ export const officeContact = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: 'VIC Overseas Education',
-    image: 'https://vicoverseas.com/images/vic-emblem-512.png',
+    image: 'https://vicoverseas.com/images/vic-logo-official.png',
     telephone: '+919108560255',
     email: 'apply@vicoverseas.com',
     url: 'https://vicoverseas.com',

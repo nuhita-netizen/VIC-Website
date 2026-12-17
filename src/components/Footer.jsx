@@ -18,26 +18,14 @@ export default function Footer() {
           <div className="space-y-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-3 group"
-              aria-label="VIC – Vidya International Consultants, home"
+              className="inline-flex items-center group"
+              aria-label="VIC Overseas Education - Vidya International Consultants, home"
             >
-              <span className="brand-mark-circle !w-10 !h-10">
-                <img
-                  src="/images/vic-emblem-clean.png"
-                  alt=""
-                  width="36"
-                  height="36"
-                  className="h-full w-full object-contain"
-                />
-              </span>
-              <span className="flex flex-col leading-none gap-1">
-                <strong className="font-display text-xl font-bold tracking-tight text-white">
-                  VIC Overseas
-                </strong>
-                <small className="text-[9px] font-medium tracking-[0.14em] text-[#FCA5A5]/80 uppercase">
-                  Vidya International Consultants
-                </small>
-              </span>
+              <img
+                src="/images/vic-logo-official.png"
+                alt="VIC Overseas Education - Vidya International Consultants"
+                className="logo-blink h-14 sm:h-16 w-auto max-w-[280px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              />
             </Link>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FCA5A5]">
               Best Guidance for Bright Future
